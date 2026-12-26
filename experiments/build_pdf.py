@@ -26,7 +26,8 @@ METADATA = {
     "/Title": "Emulating the trial that was never run: targeted learning for treatment strategies in routine "
               "health records",
     "/Author": "Victor Odhiambo Adero",
-    "/Subject": "Working paper, 25 December 2026",
+    "/Subject": "Working paper, 25 December 2026. DOI 10.5281/zenodo.25655797",
+    "/DOI": "10.5281/zenodo.25655797",
     "/Keywords": "target trial emulation; causal inference; dynamic treatment strategies; clone-censor-weight; "
                  "inverse probability weighting; g-computation; targeted maximum likelihood estimation; "
                  "super learner; cross-fitting; competing risks; negative control outcomes; positivity; "

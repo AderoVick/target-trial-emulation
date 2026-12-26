@@ -32,6 +32,7 @@ BASE_URL = f"https://aderovick.github.io/{NAME}/"
 REPO_URL = f"https://github.com/AderoVick/{NAME}"
 PAPER_TITLE = ("Emulating the trial that was never run: targeted learning for treatment strategies in "
                "routine health records")
+PAPER_DOI = "10.5281/zenodo.25655797"
 DATE_ISO, DATE_TEXT = "2026-12-25", "25 December 2026"
 sys.path.insert(0, str(ROOT / "src"))
 
@@ -195,7 +196,7 @@ def diag_table(sn: pd.DataFrame, sd: pd.DataFrame) -> str:
 def site_values() -> dict:
     se, sn, sd, key, truth, demo = load()
     reps = key["reps"]
-    v = {"base_url": BASE_URL, "repo_url": REPO_URL, "paper_title": PAPER_TITLE, "date_iso": DATE_ISO,
+    v = {"paper_doi": PAPER_DOI, "base_url": BASE_URL, "repo_url": REPO_URL, "paper_title": PAPER_TITLE, "date_iso": DATE_ISO,
          "date_slash": DATE_ISO.replace("-", "/"), "date_text": DATE_TEXT,
          "table_main": main_table(se), "table_diag": diag_table(sn, sd),
          "replicates_total": f"{key['replicates']:,}", "boot": key["boot"], "truth_n": big(key["truth_n"]),

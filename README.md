@@ -4,7 +4,7 @@
 
 Victor Odhiambo Adero · independent statistician · working paper, December 2026
 
-[Interactive analysis](https://aderovick.github.io/target-trial-emulation/#demo) · [Paper](https://aderovick.github.io/target-trial-emulation/paper.html) · [PDF](https://aderovick.github.io/target-trial-emulation/paper.pdf) · [Brief](https://aderovick.github.io/target-trial-emulation/brief.html)
+[DOI 10.5281/zenodo.25655797](https://doi.org/10.5281/zenodo.25655797) · [Interactive analysis](https://aderovick.github.io/target-trial-emulation/#demo) · [Paper](https://aderovick.github.io/target-trial-emulation/paper.html) · [PDF](https://aderovick.github.io/target-trial-emulation/paper.pdf) · [Brief](https://aderovick.github.io/target-trial-emulation/brief.html)
 
 When should a clinician add a second drug for a chronic disease: as soon as the marker reaches 7.0%, or not until 8.0%? A randomised trial of the *strategy* would answer it and is seldom run. This project writes down the protocol of that trial, emulates it from simulated longitudinal health records by cloning, censoring and weighting, and scores five estimators against the known truth across 1,000 simulated cohorts:
 
