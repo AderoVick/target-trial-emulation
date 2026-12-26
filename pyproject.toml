@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ttemu"
+version = "1.0.0"
+description = "Target trial emulation of dynamic treatment strategies from longitudinal health records: clone-censor-weight, inverse probability weighting, sequential g-computation and cross-fitted longitudinal TMLE, with a simulation study and negative-control diagnostics"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Victor Odhiambo Adero" }]
+keywords = ["target trial emulation", "causal inference", "dynamic treatment regimes", "clone-censor-weight", "inverse probability weighting", "g-computation", "targeted maximum likelihood estimation", "super learner", "competing risks", "negative controls"]
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.1",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+site = ["markdown>=3.5", "pypdf>=4"]
+
+[project.urls]
+Homepage = "https://aderovick.github.io/target-trial-emulation/"
+Source = "https://github.com/AderoVick/target-trial-emulation"
+Paper = "https://aderovick.github.io/target-trial-emulation/paper.html"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

@@ -1,0 +1,40 @@
+{
+  "reps": {
+    "base": 200,
+    "nonlinear": 200,
+    "strict": 200,
+    "hidden": 200,
+    "small": 200
+  },
+  "scenarios": [
+    "base",
+    "nonlinear",
+    "strict",
+    "hidden",
+    "small"
+  ],
+  "thetas": [
+    7.0,
+    8.0
+  ],
+  "estimators": [
+    "unadjusted",
+    "ipw",
+    "ice",
+    "tmle",
+    "tmle_sl"
+  ],
+  "proposed": "tmle_sl",
+  "boot": 50,
+  "g_min": 0.01,
+  "truth_n": 1000000,
+  "seconds_truth": 91.3,
+  "seconds": 55292.1,
+  "workers": 11,
+  "python": "3.15.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "seconds_suspended": 42544.5,
+  "suspended_note": "The machine was suspended 3 times during the run. Each suspension is measured from the progress log as the time between progress lines beyond the median pace (13.1 s per replicate); per-replicate times caught in a suspension are inflated, so summaries use medians."
+}

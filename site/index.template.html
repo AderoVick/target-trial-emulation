@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emulating the trial that was never run: targeted learning for treatment strategies in routine health records | Victor Odhiambo Adero</title>
+  <meta name="description" content="{{og_description}}">
+  <meta name="author" content="Victor Odhiambo Adero">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{base_url}}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AderoVick">
+  <meta property="og:url" content="{{base_url}}">
+  <meta property="og:title" content="{{paper_title}}">
+  <meta property="og:description" content="{{og_description}}">
+  <meta property="og:image" content="{{base_url}}figures/fig1_strategies.png">
+  <meta property="og:image:alt" content="Three-year cardiovascular risk under strategies that intensify treatment at different marker thresholds, with the share of patients the data can follow">
+  <meta property="article:published_time" content="{{date_iso}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="{{paper_title}}">
+  <meta name="citation_author" content="Adero, Victor Odhiambo">
+  <meta name="citation_author_orcid" content="https://orcid.org/0009-0004-9707-9954">
+  <meta name="citation_publication_date" content="{{date_slash}}">
+  <meta name="citation_technical_report_institution" content="AderoVick working papers">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract_html_url" content="{{base_url}}">
+  <meta name="citation_fulltext_html_url" content="{{base_url}}paper.html">
+  <meta name="citation_pdf_url" content="{{base_url}}paper.pdf">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://aderovick.github.io/target-trial-emulation/#paper",
+  "name": "Emulating the trial that was never run: targeted learning for treatment strategies in routine health records",
+  "headline": "Emulating the trial that was never run",
+  "url": "https://aderovick.github.io/target-trial-emulation/paper.html",
+  "datePublished": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "@id": "https://aderovick.github.io/portfolio/#victor",
+    "name": "Victor Odhiambo Adero",
+    "sameAs": "https://orcid.org/0009-0004-9707-9954"
+  },
+  "inLanguage": "en",
+  "creativeWorkStatus": "Working paper",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "keywords": "target trial emulation, causal inference, dynamic treatment strategies, targeted maximum likelihood estimation, super learner, negative control outcomes",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://aderovick.github.io/target-trial-emulation/paper.pdf"
+  },
+  "isBasedOn": "https://github.com/AderoVick/target-trial-emulation",
+  "image": "https://aderovick.github.io/target-trial-emulation/figures/fig1_strategies.png"
+}
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wide">
+    <a href="https://aderovick.github.io/">AderoVick · Victor Odhiambo Adero</a>
+    <div class="links"><a href="paper.html">Paper</a><a href="paper.pdf">PDF</a><a href="#demo">Demo</a><a href="#results">Results</a><a href="brief.html">Brief</a><a href="source.zip" download>Code (ZIP)</a><a href="https://aderovick.github.io/research/">All research</a></div>
+  </div>
+</nav>
+
+<main>
+  <header class="paper wrap">
+    <div class="kicker">Working paper · {{date_text}}</div>
+    <h1>Emulating the trial that was never run</h1>
+    <p class="deck">Targeted learning for treatment strategies in routine health records, and how to tell when to believe the answer</p>
+    <div class="meta"><strong><a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a></strong> · independent statistician</div>
+    <div class="publication-links"><a href="{{repo_url}}">GitHub</a><a href="paper.pdf">PDF</a><a href="citation.bib" download>BibTeX</a></div>
+    <div class="actions">
+      <a class="btn primary" href="#demo">Re-weight a cohort in your browser</a>
+      <a class="btn" href="paper.html">Read the paper</a>
+      <a class="btn" href="paper.pdf">Download PDF</a>
+      <a class="btn" href="source.zip" download>Source &amp; data</a>
+      <a class="btn" href="brief.html">Brief for health systems and funders</a>
+    </div>
+  </header>
+
+  <section class="wrap">
+    <div class="abstract">
+      {{summary_html}}
+    </div>
+
+    <div class="tiles" aria-label="Key numbers">
+      <div class="tile"><strong>{{tile_1}}</strong><span>{{tile_1_text}}</span></div>
+      <div class="tile"><strong>{{tile_2}}</strong><span>{{tile_2_text}}</span></div>
+      <div class="tile"><strong>{{tile_3}}</strong><span>{{tile_3_text}}</span></div>
+    </div>
+    <p class="sans" style="color:var(--ink-2);font-size:.86rem">The first two figures are from {{reps_base}} simulated cohorts of {{n_base}} patients in which every confounder is recorded; the third from {{reps_hidden}} cohorts in which clinicians’ decisions also depend on a frailty the records do not capture. The full study covers {{replicates_total}} simulated cohorts in {{n_scen}} scenarios. All data are synthetic.</p>
+
+    <h2>The question a trial would have asked</h2>
+    {{anatomy_html}}
+    <figure class="figure">
+      <img src="figures/fig1_strategies.png" alt="Left: the true three-year risk of a cardiovascular event rises from {{curve_lo}}% thresholds to {{curve_hi}}% thresholds; the unweighted per-protocol estimates from one cohort fall below the truth at low thresholds, the weighted estimates scatter around it. Right: the share of patients still following each strategy at three years, and the largest weight." width="1920" height="832">
+      <figcaption><b>Figure 1.</b> Left: the true three-year risk of a major cardiovascular event (MACE) if every patient followed “intensify at the first visit with a marker of at least θ”, from 1,000,000 simulated patients per strategy, and what the unweighted and the weighted (IPW) analyses of one simulated cohort of {{n_base}} estimate. Right: the share of that cohort still following each strategy at the start of the last quarter, and the largest weight the analysis gives any patient. Orange lines mark the two strategies the study compares.</figcaption>
+    </figure>
+  </section>
+
+  <section class="demo-wide" id="demo">
+    <div class="wrap" style="width:100%;max-width:none">
+      <div class="lab-label">Interactive analysis · {{n_base}} simulated patients</div>
+      <h2>Clone, censor and re-weight a cohort in your browser</h2>
+      <nav class="lab-links sans" aria-label="Analysis tools"><a href="#tool-curve">Any threshold</a><a href="#tool-patient">One patient, two clones</a><a href="#tool-study">The whole study</a></nav>
+      <p>The page holds one simulated cohort: every patient’s visits, marker readings, treatment and outcome, with the probabilities of intensification and of loss to follow-up that the study’s main-term models fitted. Your browser follows each patient under any threshold, censors them when they deviate, re-weights the rest, and computes the risk.</p>
+    </div>
+    <div class="demo">
+      <p class="status">Loading…</p>
+
+      <div class="tool" id="tool-curve" hidden>
+        <h3>1. Intensify at which marker value?</h3>
+        <p>Move the threshold. Each patient counts towards the strategy until their care deviates from it. The weighted analysis lets the patients who stay represent those who deviated or were lost; the unweighted one ignores why they left.</p>
+        <div class="row">
+          <label class="wide-label">Threshold θ <output id="cv-theta-out">7.00%</output> <input id="cv-theta" type="range" min="6.5" max="9.5" step="0.05" value="7.0"></label>
+        </div>
+        <div class="stats two" id="cv-stats" aria-live="polite"></div>
+        <div class="chart-wrap">
+          <svg id="cv-chart" viewBox="0 0 960 420" role="img" aria-label="Three-year MACE risk against the threshold θ: the truth, the unweighted per-protocol estimate and the inverse-probability-weighted estimate, computed in your browser. Values for the chosen threshold are listed above the chart."></svg>
+          <div class="tip" id="cv-tip" role="tooltip"></div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:var(--ink)"></i>Truth (simulated at 0.25 steps)</span>
+          <span><i style="background:#8a9099"></i>Per-protocol, unweighted</span>
+          <span><i style="background:var(--accent)"></i>Inverse probability weighted</span>
+          <span><i style="background:var(--ink-2);height:2px;border-top:1px dashed var(--ink-2)"></i>Clinicians decide (natural course)</span>
+        </div>
+        <p class="note" id="cv-check"></p>
+      </div>
+
+      <div class="tool" id="tool-patient" hidden>
+        <h3>2. One patient, two clones</h3>
+        <p>At baseline every patient is copied into both arms. Each copy follows its strategy until the recorded care deviates from it; then it is censored. Its weight is one over the probability of having followed the strategy, and stayed in care, so far.</p>
+        <div class="row">
+          <label class="wide-label">Patient <select id="pt-pick"></select></label>
+          <label class="narrow">Number <input id="pt-num" type="number" min="1" step="1" value="1"></label>
+          <button type="button" id="pt-random">Random patient</button>
+        </div>
+        <div class="chart-wrap scroll" tabindex="0" role="region" aria-label="Scrollable patient timeline">
+          <svg id="pt-chart" viewBox="0 0 960 400" role="img" aria-label="The patient's twelve quarters: measured marker values against the two thresholds, the recorded treatment, and the status and weight of each clone. The same information is listed below the chart."></svg>
+        </div>
+        <p class="scroll-hint">Swipe across the timeline to see all twelve quarters.</p>
+        <div id="pt-text" class="note" aria-live="polite"></div>
+      </div>
+
+      <div class="tool" id="tool-study" hidden>
+        <h3>3. The whole study</h3>
+        <p>Choose a scenario to see how each estimator did over all its simulated cohorts.</p>
+        <div class="row"><label>Scenario <select id="st-scenario"></select></label>
+          <label>Quantity <select id="st-target"><option value="rd" selected>Risk difference (7.0 minus 8.0)</option><option value="r70">Risk if intensified at 7.0</option><option value="r80">Risk if intensified at 8.0</option></select></label></div>
+        <div class="table-scroll" id="st-table" aria-live="polite"></div>
+        <p class="note" id="st-note"></p>
+        <div class="lab-links" aria-label="Download summary tables">
+          <a href="assets/summary_estimators.csv" download>Estimator performance (CSV)</a>
+          <a href="assets/summary_nco.csv" download>Negative-control check (CSV)</a>
+          <a href="assets/summary_diag.csv" download>Positivity diagnostics (CSV)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="results">
+    <h2>Results</h2>
+    {{results_intro_html}}
+    {{table_main}}
+    <figure class="figure">
+      <img src="figures/fig2_performance.png" alt="Dot plots of bias and of interval coverage for five estimators in five scenarios. The values are in the table above and in Table 3 of the paper." width="2000" height="1024" loading="lazy">
+      <figcaption><b>Figure 2.</b> Bias of the risk difference and coverage of nominal 95% intervals, by estimator and scenario, with 95% Monte Carlo intervals.</figcaption>
+    </figure>
+    <figure class="figure">
+      <img src="figures/fig3_distributions.png" alt="Each simulated cohort's estimate of the risk difference by estimator and scenario, against a dashed line at the truth. The weighted and targeted estimators spread more widely in the strict-guideline scenario than in the base one, every estimator spreads most in the small cohort, and all of them sit left of the truth under hidden frailty." width="2000" height="800" loading="lazy">
+      <figcaption><b>Figure 3.</b> Every simulated cohort’s estimate of the risk difference. The dashed line marks the truth, the black bar the median.</figcaption>
+    </figure>
+
+    <h3>Can the data warn you when the answer is wrong?</h3>
+    {{nco_html}}
+    {{table_diag}}
+    <figure class="figure">
+      <img src="figures/fig4_negative_control.png" alt="Left: negative-control estimates by scenario, centred on zero except under hidden frailty. Right: the hidden-frailty cohorts sit to the left of and below the base cohorts, but within either scenario a cohort's negative-control difference does not track the error of its own main estimate." width="1920" height="800" loading="lazy">
+      <figcaption><b>Figure 4.</b> Left: the proposed estimator applied to an admission that intensification cannot cause; orange points are cohorts whose 95% interval excludes zero. Right: each cohort’s negative-control difference against the error of its main estimate.</figcaption>
+    </figure>
+
+    <h2>Recommendations</h2>
+    {{recommendations_html}}
+
+    <div class="cta">
+      <p><strong>Planning an emulated trial in your own records, or funding one?</strong> The estimators, diagnostics and simulation harness are open source. The short version for health systems, payers and investors is in the <a href="brief.html">brief</a>. To discuss an analysis plan or a validation study, <a href="https://aderovick.github.io/#contact">get in touch</a>.</p>
+    </div>
+
+    <h2>Method in brief</h2>
+    {{method_html}}
+
+    <h2>Reproduce the study</h2>
+    <p>Extract the <a href="source.zip" download>source and data archive</a> first. The full simulation below took {{hours}} hours on {{workers}} worker processes; to rebuild the paper and site from the saved results, skip <code>run_study.py</code> and <code>export_demo.py</code>.</p>
+<pre><code>cd target-trial-emulation
+python -m pip install -e ".[test,site]"
+pytest
+python experiments/smoke_test.py
+python experiments/run_study.py --workers 8
+python experiments/summarize.py
+python experiments/export_demo.py --workers 8
+python experiments/make_figures.py
+python experiments/build_paper.py
+python experiments/build_site.py</code></pre>
+
+    <h2>Cite</h2>
+    <p><a href="citation.bib" download>Download BibTeX</a></p>
+<pre><code>@techreport{adero2026tte,
+  author      = {Adero, Victor Odhiambo},
+  title       = {{{paper_title}}},
+  institution = {AderoVick working papers},
+  year        = {2026},
+  url         = {{{base_url}}},
+  note        = {Working paper, simulation study}
+}</code></pre>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a>. Text CC BY 4.0, code MIT. · <a href="source.zip" download>Source (ZIP)</a> · <a href="{{repo_url}}">GitHub</a> · <a href="https://www.linkedin.com/in/victor-odhiambo-b35946183">LinkedIn</a> · <a href="https://www.researchgate.net/profile/Victor-Odhiambo-Adero">ResearchGate</a>
+  </div>
+</footer>
+<script src="assets/demo.js"></script>
+</body>
+</html>

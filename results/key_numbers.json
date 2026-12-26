@@ -1,0 +1,16 @@
+{
+  "reps": {
+    "base": 200,
+    "nonlinear": 200,
+    "strict": 200,
+    "hidden": 200,
+    "small": 200
+  },
+  "replicates": 1000,
+  "boot": 50,
+  "truth_n": 1000000,
+  "minutes": 214,
+  "minutes_suspended": 709,
+  "workers": 11,
+  "seconds_per_replicate": 140.2
+}

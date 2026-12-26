@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emulating the trial that was never run: targeted learning for treatment strategies in routine health records | Victor Odhiambo Adero</title>
+  <meta name="description" content="Health systems decide every day when to intensify treatment for chronic disease, yet randomised trials of the decision rule itself are rare. Routine records can stand in for such a trial if the analysis copes with confounding that changes over time, with patients whose care departs from the strategy">
+  <meta name="author" content="Victor Odhiambo Adero">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://aderovick.github.io/target-trial-emulation/paper.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aderovick.github.io/target-trial-emulation/paper.html">
+  <meta property="og:title" content="Emulating the trial that was never run: targeted learning for treatment strategies in routine health records">
+  <meta property="og:image" content="https://aderovick.github.io/target-trial-emulation/figures/fig1_strategies.png">
+  <meta property="og:image:alt" content="Three-year cardiovascular risk under strategies that intensify treatment at different marker thresholds">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta name="citation_title" content="Emulating the trial that was never run: targeted learning for treatment strategies in routine health records">
+  <meta name="citation_author" content="Adero, Victor Odhiambo">
+  <meta name="citation_author_orcid" content="https://orcid.org/0009-0004-9707-9954">
+  <meta name="citation_publication_date" content="2026/12/25">
+  <meta name="citation_technical_report_institution" content="AderoVick working papers">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract_html_url" content="https://aderovick.github.io/target-trial-emulation/">
+  <meta name="citation_fulltext_html_url" content="https://aderovick.github.io/target-trial-emulation/paper.html">
+  <meta name="citation_pdf_url" content="https://aderovick.github.io/target-trial-emulation/paper.pdf">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://aderovick.github.io/target-trial-emulation/#paper",
+  "name": "Emulating the trial that was never run: targeted learning for treatment strategies in routine health records",
+  "headline": "Emulating the trial that was never run",
+  "url": "https://aderovick.github.io/target-trial-emulation/paper.html",
+  "datePublished": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "@id": "https://aderovick.github.io/portfolio/#victor",
+    "name": "Victor Odhiambo Adero",
+    "sameAs": "https://orcid.org/0009-0004-9707-9954"
+  },
+  "inLanguage": "en",
+  "creativeWorkStatus": "Working paper",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://aderovick.github.io/target-trial-emulation/paper.pdf"
+  },
+  "isBasedOn": "https://github.com/AderoVick/target-trial-emulation",
+  "image": "https://aderovick.github.io/target-trial-emulation/figures/fig1_strategies.png"
+}
+  </script>
+  <link rel="alternate" type="application/pdf" href="paper.pdf" title="PDF version">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, svg: { fontCache: "global" } };
+  </script>
+  <script defer src="assets/tex-svg.js"></script>
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wide">
+    <a href="https://aderovick.github.io/">AderoVick · Victor Odhiambo Adero</a>
+    <div class="links"><a href="index.html">Overview</a><a href="index.html#demo">Demo</a><a href="paper.pdf">PDF</a><a href="brief.html">Brief</a><a href="source.zip" download>Code (ZIP)</a><a href="https://aderovick.github.io/research/">All research</a></div>
+  </div>
+</nav>
+<main class="wrap">
+  <article class="paper-body">
+<h1 id="emulating-the-trial-that-was-never-run-targeted-learning-for-treatment-strategies-in-routine-health-records">Emulating the trial that was never run: targeted learning for treatment strategies in routine health records</h1>
+<p><strong>Victor Odhiambo Adero</strong> · Independent statistician<br />
+Working paper · 25 December 2026 · Simulation study<br />
+<a href="https://aderovick.github.io/target-trial-emulation/#demo">Interactive analysis</a> · <a href="https://github.com/AderoVick/target-trial-emulation">Code and data</a></p>
+<h2 id="abstract">Abstract</h2>
+<p>Health systems decide every day when to intensify treatment for chronic disease, yet randomised trials of the decision rule itself are rare. Routine records can stand in for such a trial if the analysis copes with confounding that changes over time, with patients whose care departs from the strategy, with loss to follow-up and with competing deaths, and if the data can say when they cannot answer the question. I specify a target trial that compares two strategies in a simulated primary-care population: intensify treatment at the first visit with a measured marker of at least 7.0%, or of at least 8.0%. The outcome is the three-year risk of a major adverse cardiovascular event (MACE), with other deaths left to occur as they would. I emulate the trial by cloning, censoring and weighting, and compare five estimators: an unweighted per-protocol analysis, inverse probability weighting, sequential-regression g-computation, longitudinal targeted maximum likelihood estimation (TMLE) with main-term models, and the proposed longitudinal TMLE whose nuisance models are cross-fitted ensembles. Across 1,000 simulated cohorts in 5 scenarios, earlier intensification lowered the true risk by 1.58 percentage points. When every confounder was recorded, the proposed estimator's bias was +0.04 points and its 95% intervals covered the truth in 96% of cohorts, while the unweighted analysis overstated the benefit by 17%. When the treatment and outcome mechanisms had thresholds and interactions, main-term targeted estimation was biased by +0.27 points against a true −1.05, and cross-fitted ensembles halved that bias, to +0.13. When clinicians followed a strict guideline, the largest weight for the 8.0 strategy reached its cap in 97.5% of cohorts; the weighted and targeted estimators stayed nearly unbiased, but their standard errors rose by about a third and their intervals for the 8.0 strategy's risk covered 90% (weighting) and 91% (proposed) of the time. When an unrecorded frailty drove both treatment and outcome, every adjusted estimator overstated the benefit by about 1.13 points, 72% of the true effect, and coverage fell to 76%; a negative-control outcome analysed the same way flagged 48% of those cohorts against 7% of the base cohorts. Flexible doubly robust estimation fixes the problems it is designed for and none of the others; protocols, positivity diagnostics and negative controls should travel with every emulated trial.</p>
+<p><strong>Keywords</strong> · target trial emulation, causal inference, dynamic treatment strategies, clone-censor-weight, targeted maximum likelihood estimation, super learner, competing risks, negative control outcomes, positivity</p>
+<h2 id="1-introduction">1. Introduction</h2>
+<p>A patient with type 2 diabetes-like disease is on first-line therapy. At each visit the clinician measures a marker and decides whether to add a second drug. Guidelines differ on the threshold, and the choice is a trade: intensify early, at a modest marker level, and many patients take an extra drug for years; intensify late and some patients spend longer at the level that raises their cardiovascular risk. A trial that randomised patients to "intensify at 7.0%" or "intensify at 8.0%" and followed them for three years would settle the question for that population. Such trials of <em>strategies</em>, rather than of drugs, are slow, expensive and seldom run.</p>
+<p>Electronic health records contain the same patients, visits, markers, prescriptions and outcomes, at scale. Target trial emulation (Hernán and Robins 2016) is the discipline of asking the records the trial's question: write the protocol of the trial one would have run, then mimic each element with observational data. Doing so removes errors that have nothing to do with confounding, such as immortal time and the selection of prevalent users (Suissa 2008; Hernán 2018), but it leaves the hard statistical problem in place. In this question the marker both drives the decision to intensify and is lowered by intensification; it is a confounder affected by prior treatment, and ordinary regression adjustment fails (Robins 1986). The g-methods handle it, under assumptions that the data can only partly check.</p>
+<p>This paper asks three practical questions. Which estimators recover the effect of a dynamic strategy when every confounder is recorded, and how honest are their intervals? What happens when the nuisance models are wrong, when the data barely contain patients who follow one strategy, or when the cohort is small? And when the records miss a confounder, can the analysis tell? I answer them with a simulation in which the true effect is known, so that every estimate can be scored. The code, the simulated data and an interactive version of the analysis are public.</p>
+<h2 id="2-related-work">2. Related work</h2>
+<p><strong>Target trials and dynamic strategies.</strong> Hernán and Robins (2016) set out the protocol-first approach; Hernán and Robins (2020) give the full treatment. Strategies that depend on evolving patient data ("start when the marker crosses θ") are dynamic regimes. Cain et al. (2010) compared such regimes for when to start treatment by cloning each patient into every strategy their data are compatible with at baseline, censoring each clone when its care deviates, and weighting by the inverse probability of remaining uncensored. Hernán (2018) explains why the same device avoids immortal-time bias for strategies defined over time.</p>
+<p><strong>G-methods and double robustness.</strong> Robins (1986) introduced the g-formula for time-varying treatments; inverse probability weighting of marginal structural models (Robins, Hernán and Brumback 2000; Cole and Hernán 2008) and sequential regression, the iterated conditional expectation form of the g-formula (Bang and Robins 2005), are its two common estimators. Each depends on one set of models: the weights on the treatment and censoring models, sequential regression on the outcome models. Doubly robust estimators combine them. Longitudinal targeted maximum likelihood estimation (van der Laan and Gruber 2012; Petersen et al. 2014) updates each sequential regression so that the estimate solves the efficient influence curve equation, which gives consistency if either set of models is right and valid intervals from the influence curve. Pairing it with an ensemble of learners, the super learner (van der Laan, Polley and Hubbard 2007), and fitting nuisance models on data held out from the patient they predict for (Chernozhukov et al. 2018) reduces the risk that a misspecified or overfitted model drives the answer.</p>
+<p><strong>Competing events and diagnostics.</strong> With death as a competing event the "total effect" leaves deaths to occur as they would under each strategy, so a strategy can lower MACE risk partly by keeping patients alive (Young et al. 2020). Weighting fails when some patients have almost no chance of following a strategy; Petersen et al. (2012) describe how such positivity violations inflate variance and bias, and how to diagnose them. A negative-control outcome, one the treatment cannot cause but that shares the suspected confounders, turns hidden confounding into a testable prediction (Lipsitch, Tchetgen Tchetgen and Cohen 2010); calibrating against many such outcomes is now routine in some observational networks (Schuemie et al. 2014). Simulation studies of these methods should report bias, precision and coverage with their own Monte Carlo error (Morris, White and Crowther 2019).</p>
+<h2 id="3-the-target-trial-and-its-emulation">3. The target trial and its emulation</h2>
+<p><strong>Table 1.</strong> The protocol of the target trial, and how the simulated records emulate it.</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Target trial</th>
+<th>Emulation in the records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eligibility</td>
+<td>Adults on first-line therapy, not yet intensified, with a recorded marker at enrolment</td>
+<td>Every simulated patient at quarter 1, which always includes a visit</td>
+</tr>
+<tr>
+<td>Strategies</td>
+<td>Intensify at the first visit at which the measured marker is at least θ, and not before; θ = 7.0% or 8.0%</td>
+<td>The same rule applied to recorded visits and readings; visits happen as they would</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td>Random</td>
+<td>Each patient is cloned into both strategies at baseline; confounding is handled by weighting or modelling</td>
+</tr>
+<tr>
+<td>Time zero</td>
+<td>Enrolment</td>
+<td>Quarter 1 for every clone, so no follow-up time is lost or gained between arms</td>
+</tr>
+<tr>
+<td>Follow-up</td>
+<td>12 quarters, until MACE, death or loss to follow-up</td>
+<td>The same; a clone is censored when its recorded treatment first departs from its strategy</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>MACE by the end of year 3</td>
+<td>The same</td>
+</tr>
+<tr>
+<td>Contrast</td>
+<td>Per-protocol: risk had everyone followed the strategy and stayed in care; deaths left to occur (total effect)</td>
+<td>Risk difference ψ(7.0) − ψ(8.0)</td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td>Compare risks between arms</td>
+<td>Five estimators (Section 4), each with a 95% interval</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-data-and-estimand">3.1 Data and estimand</h3>
+<p>Patients \(i = 1, \dots, n\) are followed for quarters \(k = 1, \dots, K\) with \(K = 12\). In quarter \(k\) the record holds, in this order: a comorbidity score \(Z_k\); whether there was a visit, \(V_k\), and if so the measured marker \(M_k\); whether the patient is on intensified treatment, \(A_k\) (once started, treatment continues); loss to follow-up during the quarter, \(C_k\); and the outcome, a MACE (\(Y_k = 1\)), a death from another cause (\(D_k = 1\)) or neither. Baseline covariates \(W\) are age, sex, prior cardiovascular disease, a deprivation index and the entry marker. \(R_k\) marks patients still at risk at the start of quarter \(k\), and \(\bar H_k\) the recorded history up to and including \(V_k\) and \(M_k\).</p>
+<p>The strategy with threshold θ prescribes</p>
+<p>\[d^\theta_k = \max_{j \le k}\; V_j\, \mathbb 1\{M_j \ge \theta\},\]</p>
+<p>intensification from the first visit whose reading reaches θ. A patient <em>follows</em> the strategy through quarter \(k\) if \(A_j = d^\theta_j\) for every \(j \le k\). The estimand is the three-year risk had every patient followed the strategy and no one been lost,</p>
+<p>\[\psi(\theta) = \Pr\Big(\textstyle\sum_{k=1}^{K} Y_k^{\,g_\theta,\,\bar c = 0} = 1\Big),\]</p>
+<p>and the target contrast is \(\psi(7.0) - \psi(8.0)\). Deaths are not prevented in this hypothetical world, so ψ is a cumulative incidence in the presence of a competing event.</p>
+<h3 id="32-identification">3.2 Identification</h3>
+<p>Under consistency, positivity (every patient whose history is compatible with a strategy has a non-zero chance of continuing to follow it and of staying in care) and sequential exchangeability (given the recorded history, the decision to intensify and the loss to follow-up in each quarter are independent of the potential outcomes), ψ(θ) equals the longitudinal g-formula. Written as iterated conditional expectations,</p>
+<p>\[Q_{K+1} \equiv 0, \qquad Q_k = \mathrm E\big[\,Y_k + (1 - Y_k - D_k)\,Q_{k+1} \;\big|\; \bar H_k,\ \bar A_k = \bar d^\theta_k,\ C_k = 0,\ R_k = 1\,\big],\]</p>
+<p>\[\psi(\theta) = \mathrm E\,[\,Q_1\,],\]</p>
+<p>where each \(Q_{k+1}\) is evaluated on the history with treatment set by the strategy. Sequential exchangeability is the assumption no estimator can rescue; the hidden-frailty scenario below is built to break it.</p>
+<h2 id="4-estimators">4. Estimators</h2>
+<p>All five estimators work on the cloned data: each patient contributes to each strategy for as long as their recorded care follows it.</p>
+<h3 id="41-weights">4.1 Weights</h3>
+<p>Let \(\delta_k = V_k (1 - A_{k-1}) R_k\) mark decision points, visits at which an untreated patient could be intensified. Two models are fitted to the observed data: \(g^A_k(\bar H_k) = \Pr(A_k = 1 \mid \delta_k = 1, \bar H_k)\) and \(g^C_k = \Pr(C_k = 1 \mid R_k = 1, \bar H_k, A_k)\). The probability of having followed strategy θ and stayed in care through quarter \(k\) is</p>
+<p>\[\pi_k = \prod_{j \le k} \Big[\, g^A_j{}^{\,\delta_j d^\theta_j}\, \big(1 - g^A_j\big)^{\delta_j (1 - d^\theta_j)} \,\Big]\, \big(1 - g^C_j\big),\]</p>
+<p>and the weight is \(W_k = 1 / \max(\pi_k, 0.01)\), so no patient counts more than 100 times.</p>
+<h3 id="42-per-protocol-risks-unweighted-and-weighted">4.2 Per-protocol risks, unweighted and weighted</h3>
+<p>Let \(S_{ik}\) indicate that patient \(i\) is at risk in quarter \(k\), has followed the strategy through \(k\) and was not lost in \(k\). The weighted hazards of MACE and of death are</p>
+<p>\[\hat h^Y_k = \frac{\sum_i S_{ik} W_{ik} Y_{ik}}{\sum_i S_{ik} W_{ik}}, \qquad \hat h^D_k = \frac{\sum_i S_{ik} W_{ik} D_{ik}}{\sum_i S_{ik} W_{ik}},\]</p>
+<p>and the weighted Aalen–Johansen estimate of the risk is</p>
+<p>\[\hat\psi_{\text{IPW}}(\theta) = \sum_{k=1}^{K} \hat h^Y_k \prod_{j &lt; k} \big(1 - \hat h^Y_j - \hat h^D_j\big).\]</p>
+<p>With all weights equal to one this is the naive per-protocol estimate ("unadjusted" below), which censors deviators without asking why they deviated. Weighting with correctly specified \(g^A\) and \(g^C\) recovers ψ(θ) (Cain et al. 2010; Young et al. 2020).</p>
+<h3 id="43-sequential-regression">4.3 Sequential regression</h3>
+<p>G-computation by sequential regression (Bang and Robins 2005) estimates the \(Q_k\) of Section 3.2 backwards in time. In quarter \(k\), among patients with \(S_{ik} = 1\), regress the pseudo-outcome \(\tilde Y_{ik} = Y_{ik} + (1 - Y_{ik} - D_{ik})\, \hat Q_{k+1}(\bar H_{i,k+1})\) on the history, with time on treatment set to the strategy's; predict \(\hat Q_k\) for every patient who followed the strategy through \(k-1\), whether or not they deviated or were lost in quarter \(k\). The estimate is the mean of \(\hat Q_1\). It depends on all \(K\) outcome regressions being right.</p>
+<h3 id="44-longitudinal-targeted-maximum-likelihood">4.4 Longitudinal targeted maximum likelihood</h3>
+<p>Longitudinal TMLE (van der Laan and Gruber 2012) runs the same recursion and, at each step, updates the regression before passing it back:</p>
+<p>\[\operatorname{logit} Q^*_k = \operatorname{logit} \hat Q_k + \varepsilon_k,\]</p>
+<p>where \(\varepsilon_k\) is the intercept of a logistic regression of \(\tilde Y_{k}\) on \(\operatorname{logit} \hat Q_k\) as an offset, among patients with \(S_{k} = 1\), weighted by \(W_{k}\). Because the update solves \(\sum_i S_{ik} W_{ik} (\tilde Y_{ik} - Q^*_{k,i}) = 0\) at every \(k\), the final estimate \(\hat\psi_{\text{TMLE}} = n^{-1} \sum_i Q^*_1(\bar H_{i1})\) solves the efficient influence curve equation, with influence curve</p>
+<p>\[\hat D_i = \sum_{k=1}^{K} S_{ik} W_{ik} \big(\tilde Y_{ik} - Q^*_{k}(\bar H_{ik})\big) + Q^*_1(\bar H_{i1}) - \hat\psi_{\text{TMLE}}.\]</p>
+<p>The estimator is consistent if either the outcome regressions or the treatment and censoring models are consistent, and asymptotically efficient if both are. The two targeted estimators differ only in their nuisance models: main-term logistic regressions for "TMLE, main-term models"; cross-fitted ensembles for the proposed estimator.</p>
+<h3 id="45-cross-fitted-ensembles">4.5 Cross-fitted ensembles</h3>
+<p>Each nuisance model in the proposed estimator, \(g^A\), \(g^C\) and every \(Q_k\), is a convex combination of four penalised logistic learners: main terms; main terms plus linear splines with knots at the quartiles of each continuous feature; splines plus the pairwise products of six key features of each model (such as age, prior disease, comorbidity, the latest reading and time on treatment) with a stronger ridge penalty; and the intercept alone. The sequential regressions accept fractional pseudo-outcomes. Patients are split into five folds; every learner is fitted five times, each time leaving one fold out, and each patient's predictions come only from models that did not see that patient. The ensemble weights minimise the cross-validated log-loss of the out-of-fold predictions (van der Laan, Polley and Hubbard 2007). All learners are fitted by Newton's method with step-halving, which keeps each fit stable when an outcome is rare; an early version without step-halving occasionally diverged in small cohorts and produced absurd estimates, a failure mode worth testing for in any implementation.</p>
+<h3 id="46-intervals">4.6 Intervals</h3>
+<p>For the two targeted estimators the standard error is \(\operatorname{sd}(\hat D)/\sqrt n\), and the risk difference uses the difference of the two influence curves. For the other three, the standard error is the standard deviation over 50 bootstrap resamples of patients, refitting every model each time. All intervals are \(\hat\psi \pm 1.96\,\widehat{\text{se}}\).</p>
+<h3 id="47-two-diagnostics">4.7 Two diagnostics</h3>
+<p><em>Positivity.</em> For each strategy I report the share of patients still following it at the start of the last quarter, the largest weight, and the share of person-quarters whose weight was capped.</p>
+<p><em>Negative-control outcome.</em> The records also contain a first admission for a condition that intensification cannot cause, but whose risk rises with age, female sex and frailty. I apply the proposed estimator, with the same treatment and censoring models, to this admission (with MACE and death as competing events) and record whether the 95% interval for the strategy contrast excludes zero. Because preventing MACE keeps patients at risk of the admission for longer, the true contrast is not exactly zero (it is +0.10 points); the test is nonetheless the one an analyst would run.</p>
+<h2 id="5-the-simulated-health-system">5. The simulated health system</h2>
+<p>The simulation is a stylised primary-care cohort loosely modelled on glycaemic control in type 2 diabetes, with a marker on a glycated-haemoglobin-like percentage scale. Every coefficient is a simulation parameter chosen to give a plausible-looking cohort, not an estimate of any real drug's effect. The results describe the methods.</p>
+<h3 id="51-patients-marker-and-visits">5.1 Patients, marker and visits</h3>
+<p>Age is normal with mean 63 and standard deviation 9 years (truncated to 40–85); 45% of patients are women; an unrecorded frailty \(U \sim N(0,1)\) raises the chance of prior cardiovascular disease; a deprivation index \(d\) is standard normal. Each patient has a set point \(s = 7.45 + 0.15\,d + 0.6\,\eta\) and a true marker</p>
+<p>\[X_k = s + 0.06\,(k-1) + e_k - \tau_k, \qquad e_1 = 0.4\,\epsilon_1, \quad e_k = 0.6\,e_{k-1} + 0.32\,\epsilon_k,\]</p>
+<p>which drifts upward with disease progression, carries persistent noise, and falls by \(\tau_k = 0.9\,(1 - 0.45^{\,q})\) once treatment is intensified, where \(q\) counts the quarters since intensification (zero in the quarter it starts). Age enters every model standardised. A comorbidity score starts at \(Z_1 = 0.4\,\text{age} + 0.35\,U + 0.25\,d + 0.8\,\nu\) and rises by \(0.04 + 0.08\,(X_{k-1} - 7.5)_+ + 0.12\,\nu_k\) each quarter, faster when the marker is high. Every patient has a visit in quarter 1; afterwards the chance of a visit is \(\operatorname{expit}\{0.2 + 0.5\,(\tilde M_k - 7.5) + 0.3\,Z_k + 0.4\,G_k\}\), where \(\tilde M_k\) is the last reading and \(G_k\) marks two or more quarters in a row without a visit. At a visit the marker is measured with error, \(M_k = X_k + 0.12\,\xi_k\).</p>
+<h3 id="52-treatment-decisions">5.2 Treatment decisions</h3>
+<p>At a visit, an untreated patient is intensified with probability</p>
+<p>\[\operatorname{expit}\{\alpha_0 + \alpha_M (M_k - 7.5) + 0.5\,\Delta M_k - 0.35\,Z_k - 0.25\,\text{age} + 0.3\,\text{CVD} + \alpha_U U\},\]</p>
+<p>with \(\alpha_0 = -1.6\) and \(\alpha_M = 1.6\) in the base scenario. Clinicians respond to the reading and to its change, hesitate in sicker and older patients, and act more readily after prior cardiovascular disease. Loss to follow-up has probability \(\operatorname{expit}(-4.4 + 0.35\,d + 0.6\,(1 - V_k) + 0.15\,Z_k)\) per quarter.</p>
+<h3 id="53-outcomes">5.3 Outcomes</h3>
+<p>The quarterly hazard of MACE is \(\operatorname{expit}\{-5.25 + 0.45\,\text{age} + 0.7\,\text{CVD} + 0.25\,Z_k + 0.25\,\text{male} + 0.35\,(X_k - 7.5) + 0.35\,U - 0.2\,A_k\}\): treatment helps through the marker and a little directly. Death from other causes has hazard \(\operatorname{expit}(-5.7 + 0.75\,\text{age} + 0.35\,Z_k + 0.45\,U + 0.2\,\text{CVD})\) and the two events are exclusive within a quarter. The negative-control admission has hazard \(\operatorname{expit}(-5.3 + 0.4\,\text{age} + 0.5\,\text{female} + 0.6\,U + 0.1\,Z_1)\) and does not depend on the marker or the drug.</p>
+<p>In the base scenario the frailty \(U\) affects the outcomes but reaches the treatment decision only through recorded variables, so every confounder is measured. Over three years 8.7% of patients had a MACE, 17.7% were lost to follow-up and 72% were intensified.</p>
+<h3 id="54-scenarios">5.4 Scenarios</h3>
+<p><strong>Table 2.</strong> Scenarios. Each replicate is one cohort, analysed with every estimator; replicate \(r\) uses the same random numbers in every scenario, and the small cohort consists of the first 1,500 patients of the base cohort.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>What changes</th>
+<th style="text-align: right;">Patients</th>
+<th style="text-align: right;">Cohorts</th>
+<th style="text-align: right;">True difference</th>
+<th style="text-align: right;">MACE</th>
+<th style="text-align: right;">Lost</th>
+<th style="text-align: right;">Intensified</th>
+<th style="text-align: right;">Following at 3 years (7.0 / 8.0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>Every confounder recorded; smooth (logistic) mechanisms</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">−1.58</td>
+<td style="text-align: right;">8.7%</td>
+<td style="text-align: right;">17.7%</td>
+<td style="text-align: right;">72%</td>
+<td style="text-align: right;">20% / 26%</td>
+</tr>
+<tr>
+<td>Nonlinear</td>
+<td>Threshold effects and interactions in treatment and outcome; main-term models misspecified</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">−1.05</td>
+<td style="text-align: right;">9.1%</td>
+<td style="text-align: right;">17.6%</td>
+<td style="text-align: right;">78%</td>
+<td style="text-align: right;">23% / 30%</td>
+</tr>
+<tr>
+<td>Strict guideline</td>
+<td>Intensification nearly determined by the reading (α₀ = −0.4, α_M = 4.5)</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">−1.58</td>
+<td style="text-align: right;">8.0%</td>
+<td style="text-align: right;">17.8%</td>
+<td style="text-align: right;">84%</td>
+<td style="text-align: right;">39% / 29%</td>
+</tr>
+<tr>
+<td>Hidden frailty</td>
+<td>Clinicians hold back intensification in frail patients; frailty unrecorded (α_U = −0.9)</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">−1.58</td>
+<td style="text-align: right;">9.0%</td>
+<td style="text-align: right;">17.6%</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">22% / 24%</td>
+</tr>
+<tr>
+<td>Small cohort</td>
+<td>Base mechanism, first 1,500 patients</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">−1.58</td>
+<td style="text-align: right;">8.7%</td>
+<td style="text-align: right;">17.7%</td>
+<td style="text-align: right;">72%</td>
+<td style="text-align: right;">20% / 25%</td>
+</tr>
+</tbody>
+</table>
+<p>The <em>nonlinear</em> scenario replaces the smooth treatment and outcome models by threshold effects and interactions (a jump in the chance of intensification at a reading of 8.0, a response only to rises in the marker, stronger hesitation in older patients with more comorbidity, an extra MACE risk above a true marker of 8.0, a comorbidity effect that is larger after prior cardiovascular disease, and a treatment benefit concentrated in patients with prior cardiovascular disease), so every main-term model is misspecified. The <em>strict guideline</em> scenario makes intensification almost a deterministic function of the reading (\(\alpha_0 = -0.4\), \(\alpha_M = 4.5\)): for a patient whose other terms are zero, the chance of intensification at a visit rises from 7% at a reading of 7.0 to 86% at 8.0, against 8% and 31% in the base scenario. A reading between 7.5 and 8.0 leads to intensification more often than not, so a patient who follows the 8.0 strategy past several such readings has done something unlikely, and carries a large weight. The <em>hidden frailty</em> scenario sets \(\alpha_U = -0.9\): clinicians see frailty that the record does not, and hold back intensification in frailer patients, who are also at higher risk. The <em>small cohort</em> keeps the base mechanism with 1,500 patients.</p>
+<h3 id="55-true-risks">5.5 True risks</h3>
+<p>For each scenario and strategy I simulate 1,000,000 patients who follow the strategy exactly with no loss to follow-up, using the same random numbers for both strategies. Under the base mechanism the three-year MACE risk is 8.28% under the 7.0 strategy and 9.86% under the 8.0 strategy, a difference of −1.58 percentage points; it would be 12.39% with no intensification and is 9.76% when clinicians decide as they do. The nonlinear scenario has its own truth, −1.05 points. Because the strict-guideline, hidden-frailty and small-cohort scenarios change only how clinicians decide or how many patients there are, they share the base truth.</p>
+<h2 id="6-study-design-and-performance-measures">6. Study design and performance measures</h2>
+<p>Each of the 5 scenarios has 200 replicates, 1,000 cohorts in all. For every estimator and target (the risk under each strategy and their difference) I report, following Morris, White and Crowther (2019), the bias (mean estimate minus truth) with its Monte Carlo standard error, the empirical standard error of the estimates, the ratio of the average estimated standard error to the empirical one, the root mean squared error, the coverage of nominal 95% intervals with its Monte Carlo standard error, and, for the difference, the share of intervals that exclude zero. With 200 replicates, the Monte Carlo standard error of a coverage near 95% is about 1.5 points. Risks and their differences are in percentage points throughout. The study took 3.6 hours on 11 worker processes, not counting 11.8 hours when the machine was suspended; <em>results/run_meta.json</em> records how the suspensions were measured, and the computing times below are medians over cohorts for the same reason.</p>
+<h2 id="7-results">7. Results</h2>
+<h3 id="71-one-cohort">7.1 One cohort</h3>
+<figure class="paper-figure"><img alt="Three-year MACE risk under every threshold strategy, and the share of patients the data follow." src="figures/fig1_strategies.png" /><figcaption>Figure 1. Left: the true three-year risk under each threshold (black), the unweighted per-protocol estimate (open grey squares) and the weighted estimate (blue) from the first base cohort. Right: the share of that cohort still following each strategy at the start of the last quarter (blue) and the largest weight (grey). Orange lines mark 7.0 and 8.0.</figcaption></figure>
+<p>Figure 1 shows the estimand as a curve. True risk rises by 4.22 points as the threshold moves from 6.5% to 9.5%, because waiting leaves the marker high for longer. In the first cohort the unweighted per-protocol estimate lies below the truth at every threshold up to 8.0: patients whose care followed an early-intensification strategy were those clinicians had chosen to intensify, and clinicians hesitate in older patients with more comorbidity, who are at higher risk. Weighting moves the estimate towards the truth at the cost of noise. The right panel shows why the noise varies: only 14% to 26% of the cohort follows any one strategy for three years, and the largest weight ranges from 18 to the cap of 100, which it reaches for every threshold from 8.5.</p>
+<h3 id="72-when-every-confounder-is-recorded">7.2 When every confounder is recorded</h3>
+<p><strong>Table 3.</strong> The risk difference, 7.0 minus 8.0, by scenario and estimator, in percentage points. Monte Carlo standard errors in parentheses.</p>
+<table>
+<thead>
+<tr>
+<th>Estimator</th>
+<th style="text-align: right;">Bias (MC SE)</th>
+<th style="text-align: right;">Empirical SE</th>
+<th style="text-align: right;">SE ratio</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">Coverage, % (MC SE)</th>
+<th style="text-align: right;">Excludes 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Base: truth −1.58</em></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Per-protocol, unweighted</td>
+<td style="text-align: right;">−0.27 (0.04)</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">0.64</td>
+<td style="text-align: right;">94.5 (1.6)</td>
+<td style="text-align: right;">86%</td>
+</tr>
+<tr>
+<td>Inverse probability weighting</td>
+<td style="text-align: right;">+0.06 (0.07)</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">95.5 (1.5)</td>
+<td style="text-align: right;">32%</td>
+</tr>
+<tr>
+<td>G-computation (sequential regression)</td>
+<td style="text-align: right;">+0.02 (0.05)</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">1.07</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">96.5 (1.3)</td>
+<td style="text-align: right;">48%</td>
+</tr>
+<tr>
+<td>TMLE, main-term models</td>
+<td style="text-align: right;">+0.05 (0.07)</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">95.5 (1.5)</td>
+<td style="text-align: right;">37%</td>
+</tr>
+<tr>
+<td><strong>Proposed: cross-fitted TMLE with an ensemble</strong></td>
+<td style="text-align: right;">+0.04 (0.07)</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">96.5 (1.3)</td>
+<td style="text-align: right;">38%</td>
+</tr>
+<tr>
+<td><em>Nonlinear: truth −1.05</em></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Per-protocol, unweighted</td>
+<td style="text-align: right;">−0.70 (0.04)</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">78.0 (2.9)</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr>
+<td>Inverse probability weighting</td>
+<td style="text-align: right;">+0.18 (0.07)</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">96.5 (1.3)</td>
+<td style="text-align: right;">19%</td>
+</tr>
+<tr>
+<td>G-computation (sequential regression)</td>
+<td style="text-align: right;">+0.09 (0.06)</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">94.5 (1.6)</td>
+<td style="text-align: right;">24%</td>
+</tr>
+<tr>
+<td>TMLE, main-term models</td>
+<td style="text-align: right;">+0.27 (0.07)</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">97.5 (1.1)</td>
+<td style="text-align: right;">12%</td>
+</tr>
+<tr>
+<td><strong>Proposed: cross-fitted TMLE with an ensemble</strong></td>
+<td style="text-align: right;">+0.13 (0.07)</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">1.08</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">97.5 (1.1)</td>
+<td style="text-align: right;">14%</td>
+</tr>
+<tr>
+<td><em>Strict guideline: truth −1.58</em></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Per-protocol, unweighted</td>
+<td style="text-align: right;">+0.16 (0.03)</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">94.0 (1.7)</td>
+<td style="text-align: right;">82%</td>
+</tr>
+<tr>
+<td>Inverse probability weighting</td>
+<td style="text-align: right;">−0.11 (0.09)</td>
+<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">93.5 (1.7)</td>
+<td style="text-align: right;">28%</td>
+</tr>
+<tr>
+<td>G-computation (sequential regression)</td>
+<td style="text-align: right;">−0.15 (0.06)</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">94.5 (1.6)</td>
+<td style="text-align: right;">56%</td>
+</tr>
+<tr>
+<td>TMLE, main-term models</td>
+<td style="text-align: right;">−0.05 (0.09)</td>
+<td style="text-align: right;">1.24</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">1.24</td>
+<td style="text-align: right;">92.0 (1.9)</td>
+<td style="text-align: right;">28%</td>
+</tr>
+<tr>
+<td><strong>Proposed: cross-fitted TMLE with an ensemble</strong></td>
+<td style="text-align: right;">−0.08 (0.09)</td>
+<td style="text-align: right;">1.27</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">1.27</td>
+<td style="text-align: right;">93.0 (1.8)</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr>
+<td><em>Hidden frailty: truth −1.58</em></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Per-protocol, unweighted</td>
+<td style="text-align: right;">−1.52 (0.04)</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">1.64</td>
+<td style="text-align: right;">28.0 (3.2)</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Inverse probability weighting</td>
+<td style="text-align: right;">−1.18 (0.07)</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">1.52</td>
+<td style="text-align: right;">76.0 (3.0)</td>
+<td style="text-align: right;">79%</td>
+</tr>
+<tr>
+<td>G-computation (sequential regression)</td>
+<td style="text-align: right;">−1.13 (0.06)</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;">66.0 (3.3)</td>
+<td style="text-align: right;">88%</td>
+</tr>
+<tr>
+<td>TMLE, main-term models</td>
+<td style="text-align: right;">−1.08 (0.07)</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">1.47</td>
+<td style="text-align: right;">75.0 (3.1)</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr>
+<td><strong>Proposed: cross-fitted TMLE with an ensemble</strong></td>
+<td style="text-align: right;">−1.13 (0.07)</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">1.49</td>
+<td style="text-align: right;">76.5 (3.0)</td>
+<td style="text-align: right;">81%</td>
+</tr>
+<tr>
+<td><em>Small cohort: truth −1.58</em></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Per-protocol, unweighted</td>
+<td style="text-align: right;">−0.28 (0.09)</td>
+<td style="text-align: right;">1.27</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">93.0 (1.8)</td>
+<td style="text-align: right;">36%</td>
+</tr>
+<tr>
+<td>Inverse probability weighting</td>
+<td style="text-align: right;">−0.12 (0.15)</td>
+<td style="text-align: right;">2.16</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">2.16</td>
+<td style="text-align: right;">91.5 (2.0)</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td>G-computation (sequential regression)</td>
+<td style="text-align: right;">−0.05 (0.13)</td>
+<td style="text-align: right;">1.77</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">1.77</td>
+<td style="text-align: right;">91.5 (2.0)</td>
+<td style="text-align: right;">18%</td>
+</tr>
+<tr>
+<td>TMLE, main-term models</td>
+<td style="text-align: right;">−0.11 (0.15)</td>
+<td style="text-align: right;">2.12</td>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">2.11</td>
+<td style="text-align: right;">92.0 (1.9)</td>
+<td style="text-align: right;">21%</td>
+</tr>
+<tr>
+<td><strong>Proposed: cross-fitted TMLE with an ensemble</strong></td>
+<td style="text-align: right;">−0.14 (0.15)</td>
+<td style="text-align: right;">2.14</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">2.14</td>
+<td style="text-align: right;">93.0 (1.8)</td>
+<td style="text-align: right;">19%</td>
+</tr>
+</tbody>
+</table>
+<figure class="paper-figure"><img alt="Bias and coverage of the risk difference for five estimators in five scenarios." src="figures/fig2_performance.png" /><figcaption>Figure 2. Bias of the risk difference (top) and coverage of nominal 95% intervals (bottom), with 95% Monte Carlo intervals.</figcaption></figure>
+<p>In the base scenario the unweighted analysis exaggerated the benefit of early intensification by 0.27 points (Monte Carlo SE 0.04), 17% of the true effect. Its intervals still covered the truth in 94.5% of cohorts, because the bias was about half its empirical standard error of 0.58; for the risk under the 7.0 strategy alone the bias was −0.36 points and coverage 88.5% (Section 7.6). Inverse probability weighting removed the bias (+0.06, Monte Carlo SE 0.07) with intervals that covered 95.5%, at an empirical standard error of 0.95 points against 0.58 for the unweighted analysis. Sequential regression had small bias for the difference (+0.02) but not for each risk (Section 7.6): its main-term outcome models are misspecified because the record holds a noisy, intermittent reading of the true marker, and the errors largely cancel in the contrast. Both targeted estimators were unbiased to within Monte Carlo error (+0.05 and +0.04), with coverage of 95.5% and 96.5%. Their intervals excluded zero in 37% and 38% of cohorts: with 6,000 patients the study has modest power to detect a 1.58-point difference, which is itself a finding for anyone planning an emulation in a cohort of that size.</p>
+<h3 id="73-when-the-models-are-wrong">7.3 When the models are wrong</h3>
+<p>In the nonlinear scenario the unweighted analysis was biased more heavily than in the base scenario (−0.70 against a truth of −1.05) and covered 78.0%. With main-term models, which are now misspecified, weighting had a bias of +0.18 (Monte Carlo SE 0.07), sequential regression +0.09 (0.06) and targeted estimation +0.27 (0.07), 26% of the true effect. The proposed estimator's ensembles halved the targeted estimator's bias, to +0.13 (0.07), with coverage of 97.5%. Main-term TMLE, which combines two misspecified sets of models, did no better than either alone, as it need not: double robustness promises consistency when one set of models is right, and here neither was. Main-term sequential regression, which uses no treatment model, was as accurate as the proposed estimator in this scenario. All four adjusted estimators covered at or above the nominal level; the targeted estimators' intervals were somewhat conservative (ratios of estimated to empirical standard error 1.06 and 1.08).</p>
+<h3 id="74-when-the-data-barely-support-the-question">7.4 When the data barely support the question</h3>
+<figure class="paper-figure"><img alt="Every cohort's estimate of the risk difference, by scenario and estimator." src="figures/fig3_distributions.png" /><figcaption>Figure 3. Each point is one simulated cohort's estimate of the risk difference. Dashed line: the truth. Black bar: median.</figcaption></figure>
+<p>Under the strict guideline a reading between 7.5 and 8.0 led to intensification more often than not, so the few patients who followed the 8.0 strategy past such readings were reweighted heavily. The largest weight for the 8.0 strategy reached the cap of 100 in 97.5% of cohorts, against 2.0% in the base scenario, where it averaged 36; for the 7.0 strategy the largest weight averaged 35 (34 in the base scenario). The cap touched few person-quarters (0.04%). The weighted and targeted estimators stayed close to unbiased (proposed: −0.08), but their empirical standard errors rose by about a third (1.27 against 0.94 for the proposed estimator, 1.26 against 0.95 for weighting), and their estimated standard errors fell slightly short: the ratio of estimated to empirical standard error was 0.97 for weighting and 0.96 for the proposed estimator, and coverage of the difference was 93.5% and 93.0%. The shortfall was larger for the risk under the 8.0 strategy itself, whose intervals covered 90.5% and 91.0% (Table 4, ratios 0.94 and 0.92). Sequential regression, which extrapolates from its outcome models rather than reweighting, had a smaller standard error (0.79) and covered 94.5%. In this design, near-violations of positivity cost precision and some honesty in the intervals, not accuracy; the influence-curve and bootstrap variances both understate the spread when a few patients carry capped weights (Petersen et al. 2012).</p>
+<h3 id="75-small-cohorts">7.5 Small cohorts</h3>
+<p>With 1,500 patients, a quarter of the base cohort, the proposed estimator's empirical standard error was 2.14 points, about twice that in the full cohort as the square-root law predicts, and coverage was 93.0%. Weighting and sequential regression covered 91.5% and 91.5%. Every interval ran a little short in the small cohort: the ratios of estimated to empirical standard error were 0.89 for weighting, 0.95 for sequential regression and 0.92 for the proposed estimator. Before the solvers were given step-halving, three of the first eleven small cohorts in a pilot run produced targeted risk estimates near 95%, because one sequential regression diverged; any implementation should be tested on small, event-poor strata.</p>
+<h3 id="76-risks-under-each-strategy">7.6 Risks under each strategy</h3>
+<p><strong>Table 4.</strong> Bias (coverage) of the risk under each strategy, in percentage points.</p>
+<table>
+<thead>
+<tr>
+<th>Estimator</th>
+<th style="text-align: right;">Base</th>
+<th style="text-align: right;">Nonlinear</th>
+<th style="text-align: right;">Strict guideline</th>
+<th style="text-align: right;">Hidden frailty</th>
+<th style="text-align: right;">Small cohort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Intensify at 7.0</em></td>
+<td style="text-align: right;"><em>truth 8.28%</em></td>
+<td style="text-align: right;"><em>truth 9.33%</em></td>
+<td style="text-align: right;"><em>truth 8.28%</em></td>
+<td style="text-align: right;"><em>truth 8.28%</em></td>
+<td style="text-align: right;"><em>truth 8.28%</em></td>
+</tr>
+<tr>
+<td>Per-protocol, unweighted</td>
+<td style="text-align: right;">−0.36 (88%)</td>
+<td style="text-align: right;">−0.50 (84%)</td>
+<td style="text-align: right;">+0.10 (94%)</td>
+<td style="text-align: right;">−1.30 (38%)</td>
+<td style="text-align: right;">−0.30 (93%)</td>
+</tr>
+<tr>
+<td>Inverse probability weighting</td>
+<td style="text-align: right;">+0.03 (96%)</td>
+<td style="text-align: right;">−0.05 (94%)</td>
+<td style="text-align: right;">−0.05 (94%)</td>
+<td style="text-align: right;">−1.11 (66%)</td>
+<td style="text-align: right;">−0.04 (91%)</td>
+</tr>
+<tr>
+<td>G-computation (sequential regression)</td>
+<td style="text-align: right;">+0.25 (94%)</td>
+<td style="text-align: right;">+0.22 (94%)</td>
+<td style="text-align: right;">+0.14 (96%)</td>
+<td style="text-align: right;">−0.72 (78%)</td>
+<td style="text-align: right;">+0.30 (94%)</td>
+</tr>
+<tr>
+<td>TMLE, main-term models</td>
+<td style="text-align: right;">+0.04 (94%)</td>
+<td style="text-align: right;">+0.10 (90%)</td>
+<td style="text-align: right;">−0.04 (94%)</td>
+<td style="text-align: right;">−1.03 (68%)</td>
+<td style="text-align: right;">+0.02 (93%)</td>
+</tr>
+<tr>
+<td><strong>Proposed: cross-fitted TMLE with an ensemble</strong></td>
+<td style="text-align: right;">+0.03 (94%)</td>
+<td style="text-align: right;">+0.03 (94%)</td>
+<td style="text-align: right;">−0.05 (94%)</td>
+<td style="text-align: right;">−1.07 (67%)</td>
+<td style="text-align: right;">−0.06 (92%)</td>
+</tr>
+<tr>
+<td><em>Intensify at 8.0</em></td>
+<td style="text-align: right;"><em>truth 9.86%</em></td>
+<td style="text-align: right;"><em>truth 10.38%</em></td>
+<td style="text-align: right;"><em>truth 9.86%</em></td>
+<td style="text-align: right;"><em>truth 9.86%</em></td>
+<td style="text-align: right;"><em>truth 9.86%</em></td>
+</tr>
+<tr>
+<td>Per-protocol, unweighted</td>
+<td style="text-align: right;">−0.09 (95%)</td>
+<td style="text-align: right;">+0.19 (92%)</td>
+<td style="text-align: right;">−0.06 (94%)</td>
+<td style="text-align: right;">+0.22 (92%)</td>
+<td style="text-align: right;">−0.02 (96%)</td>
+</tr>
+<tr>
+<td>Inverse probability weighting</td>
+<td style="text-align: right;">−0.02 (95%)</td>
+<td style="text-align: right;">−0.23 (90%)</td>
+<td style="text-align: right;">+0.06 (90%)</td>
+<td style="text-align: right;">+0.07 (92%)</td>
+<td style="text-align: right;">+0.08 (92%)</td>
+</tr>
+<tr>
+<td>G-computation (sequential regression)</td>
+<td style="text-align: right;">+0.23 (95%)</td>
+<td style="text-align: right;">+0.13 (94%)</td>
+<td style="text-align: right;">+0.28 (94%)</td>
+<td style="text-align: right;">+0.41 (90%)</td>
+<td style="text-align: right;">+0.35 (96%)</td>
+</tr>
+<tr>
+<td>TMLE, main-term models</td>
+<td style="text-align: right;">−0.01 (96%)</td>
+<td style="text-align: right;">−0.17 (98%)</td>
+<td style="text-align: right;">+0.01 (90%)</td>
+<td style="text-align: right;">+0.05 (94%)</td>
+<td style="text-align: right;">+0.13 (95%)</td>
+</tr>
+<tr>
+<td><strong>Proposed: cross-fitted TMLE with an ensemble</strong></td>
+<td style="text-align: right;">−0.02 (95%)</td>
+<td style="text-align: right;">−0.10 (97%)</td>
+<td style="text-align: right;">+0.03 (91%)</td>
+<td style="text-align: right;">+0.06 (94%)</td>
+<td style="text-align: right;">+0.08 (94%)</td>
+</tr>
+</tbody>
+</table>
+<p>Contrasts can hide errors in the risks that a decision-maker would also use. Main-term sequential regression overestimated both risks in the base scenario, by +0.25 and +0.23 points (Monte Carlo SEs 0.05 and 0.04), errors that cancelled in the difference; they were small beside its standard error, so its intervals still covered 94.5% and 95.0%. The targeted estimators removed this bias (+0.03 and −0.02 for the proposed estimator). Under hidden frailty the error sat almost entirely in the risk under the 7.0 strategy (−1.07 points, against +0.06 for the 8.0 strategy): the patients the records show following early intensification were less frail than the cohort as a whole.</p>
+<h3 id="77-hidden-confounding-and-the-negative-control-check">7.7 Hidden confounding and the negative-control check</h3>
+<p><strong>Table 5.</strong> Diagnostics by scenario: the negative-control contrast under the proposed estimator, and positivity.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">Negative control: truth</th>
+<th style="text-align: right;">Mean estimate</th>
+<th style="text-align: right;">Empirical SE</th>
+<th style="text-align: right;">Fires (MC SE)</th>
+<th style="text-align: right;">Mean largest weight (7.0 / 8.0)</th>
+<th style="text-align: right;">Largest weight in any cohort</th>
+<th style="text-align: right;">Person-quarters capped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td style="text-align: right;">+0.10</td>
+<td style="text-align: right;">+0.10</td>
+<td style="text-align: right;">1.07</td>
+<td style="text-align: right;">7% (1.8)</td>
+<td style="text-align: right;">34 / 36</td>
+<td style="text-align: right;">64 / 100</td>
+<td style="text-align: right;">0.00% / 0.00%</td>
+</tr>
+<tr>
+<td>Nonlinear</td>
+<td style="text-align: right;">+0.07</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">8% (1.9)</td>
+<td style="text-align: right;">37 / 73</td>
+<td style="text-align: right;">91 / 100</td>
+<td style="text-align: right;">0.00% / 0.00%</td>
+</tr>
+<tr>
+<td>Strict guideline</td>
+<td style="text-align: right;">+0.10</td>
+<td style="text-align: right;">−0.09</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">6% (1.7)</td>
+<td style="text-align: right;">35 / 100</td>
+<td style="text-align: right;">85 / 100</td>
+<td style="text-align: right;">0.00% / 0.04%</td>
+</tr>
+<tr>
+<td>Hidden frailty</td>
+<td style="text-align: right;">+0.10</td>
+<td style="text-align: right;">−1.75</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">48% (3.5)</td>
+<td style="text-align: right;">37 / 48</td>
+<td style="text-align: right;">74 / 100</td>
+<td style="text-align: right;">0.00% / 0.00%</td>
+</tr>
+<tr>
+<td>Small cohort</td>
+<td style="text-align: right;">+0.10</td>
+<td style="text-align: right;">+0.03</td>
+<td style="text-align: right;">2.06</td>
+<td style="text-align: right;">5% (1.5)</td>
+<td style="text-align: right;">28 / 26</td>
+<td style="text-align: right;">52 / 92</td>
+<td style="text-align: right;">0.00% / 0.00%</td>
+</tr>
+</tbody>
+</table>
+<figure class="paper-figure"><img alt="Negative-control estimates by scenario, and their relation to the error of the main estimate." src="figures/fig4_negative_control.png" /><figcaption>Figure 4. Left: the negative-control contrast in every cohort; orange points are cohorts whose 95% interval excludes zero, with the share at right. Right: the negative-control contrast against the error of the main estimate, base and hidden-frailty scenarios.</figcaption></figure>
+<p>When clinicians held back intensification in frail patients for reasons the record does not show, every adjusted estimator overstated the benefit of early intensification by a similar amount: the proposed estimator's bias was −1.13 points against a true difference of −1.58, 72% of the effect, and its intervals covered the truth in 76.5% of cohorts. Weighting, sequential regression and main-term TMLE were biased by −1.18, −1.13 and −1.08 points, and the unweighted analysis by −1.52. Flexible models, double robustness and cross-fitting change nothing here, because the missing variable is not in any model's reach.</p>
+<p>The negative-control admission noticed. Its contrast averaged −1.75 points under hidden frailty, against +0.10 in the base scenario, and its 95% interval excluded zero in 48% of hidden-frailty cohorts (Monte Carlo SE 3.5) against 7% of base cohorts. In the strict-guideline scenario, where nothing is hidden but the weights are extreme, it fired in 6%; in the nonlinear scenario in 8%; in the small cohort in 5%. The check therefore caught about half of the confounded cohorts, and its false-alarm rate stayed near the nominal 5% in every scenario without hidden confounding, including the one with extreme weights (its true contrast of +0.10 points is not quite zero, which accounts for a little of the excess). It is a warning light, not a correction. Within a scenario, a cohort's negative-control estimate said nothing about the error of its own main estimate (correlation 0.03 under hidden frailty, −0.12 in the base scenario): the two clouds in the right panel of Figure 4 differ in location, not along a line. The check detects that a bias is present, not how large it is; its size depends on how strongly the hidden factor drives the control outcome, which an analyst must argue from subject matter.</p>
+<h3 id="78-computing-time">7.8 Computing time</h3>
+<p><strong>Table 6.</strong> Median seconds per cohort, both strategies, in one of 11 worker processes. The first row splits the 50-resample bootstrap equally among the three simpler estimators.</p>
+<table>
+<thead>
+<tr>
+<th>Estimator</th>
+<th style="text-align: right;">Base (6,000 patients)</th>
+<th style="text-align: right;">Small cohort (1,500 patients)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-protocol, IPW and g-computation, with bootstrap (each)</td>
+<td style="text-align: right;">32.4</td>
+<td style="text-align: right;">10.7</td>
+</tr>
+<tr>
+<td>TMLE, main-term models</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">0.6</td>
+</tr>
+<tr>
+<td>Proposed: cross-fitted TMLE with an ensemble</td>
+<td style="text-align: right;">42.2</td>
+<td style="text-align: right;">15.6</td>
+</tr>
+</tbody>
+</table>
+<p>The proposed estimator took a median of 42.2 seconds per base cohort of 6,000 patients for both strategies, in one of 11 worker processes sharing the machine, against 2.0 seconds for main-term TMLE. The bootstrap made the three simpler estimators slow in practice: 50 resamples took a median of 32.4 seconds per estimator. Influence-curve intervals are cheap; resampling is not.</p>
+<h2 id="8-discussion-and-limitations">8. Discussion and limitations</h2>
+<p>The simulation separates four problems that real emulations face together. Selection by deviation (the unweighted per-protocol analysis censors patients for reasons linked to their prognosis) is removed by weighting and by the targeted estimators. Model misspecification is the problem double robustness and ensembles are built for: with every main-term model wrong, cross-fitted ensembles halved the bias of targeted estimation, though main-term sequential regression happened to do as well in this design. Near-violations of positivity did little to bias, raised the variance by about a third, and left the influence-curve and bootstrap intervals somewhat short, most of all for the risk under the strategy that carried the extreme weights; the cure lies in the design (choose strategies that the data contain enough followers of, or define them with a grace period) rather than in the estimator. Hidden confounding defeated every estimator, and only a diagnostic outside the estimator, the negative-control outcome, revealed it.</p>
+<p>These conclusions come with the limits of a simulation. The data-generating process is mine; real records have irregular visits recorded with more error, informative coding, treatment switching back as well as forward, and calendar-time trends. The negative control was constructed to share the hidden confounder, which is the best case: a real analyst chooses controls on subject-matter grounds and may choose badly. The strategies compared here have no grace period, so any delay in intensifying after a qualifying reading counts as deviation; a real protocol would usually allow one, which reduces positivity problems at the cost of a slightly different question. The ensemble library is small and the folds are few, to keep 1,000 analyses affordable. I did not study the cross-validated (CV-)TMLE variants that cross-fit the targeting step as well, or sensitivity analyses that bound the effect of an unmeasured confounder (VanderWeele and Ding 2017); both are natural next steps.</p>
+<h2 id="9-recommendations">9. Recommendations</h2>
+<ol>
+<li><strong>Write the protocol before touching the outcome data.</strong> Table 1 is short, and it removes immortal time, prevalent-user bias and ambiguity about the estimand before any modelling begins (Hernán and Robins 2016).</li>
+<li><strong>Use a doubly robust estimator with flexible, cross-fitted nuisance models as the primary analysis,</strong> and report weighting and sequential regression beside it. Agreement among the three is reassuring; disagreement points to a model or positivity problem.</li>
+<li><strong>Report positivity diagnostics with the estimate:</strong> how many patients follow each strategy over time, the distribution of weights and the share capped. If a strategy is rarely followed, change the question (a grace period, a different threshold) rather than trust the interval.</li>
+<li><strong>Pre-specify negative-control outcomes</strong> that share the suspected hidden confounders, analyse them with the same pipeline, and treat a firing check as a reason to stop and investigate, not to adjust the main estimate.</li>
+<li><strong>Validate the pipeline by simulation on data shaped like your own,</strong> including small, event-poor strata. A divergent solver or an under-covering interval is far cheaper to find in a simulation than in a published result.</li>
+</ol>
+<h2 id="10-reproducibility">10. Reproducibility</h2>
+<p>The accompanying archive contains the Python package <em>ttemu</em> (the simulated health system, the learners, the five estimators and the diagnostics), the raw replicate tables, summary tables and the scripts that generate this paper, its figures and the interactive analysis. The README gives the reproduction commands; <em>results/run_meta.json</em> records the software versions and elapsed time. Each cohort is identified by its scenario and replicate number and can be regenerated on its own. The interactive page holds the first base cohort and recomputes the weighted and unweighted risks for any threshold in the browser, checking its numbers against the package's.</p>
+<p>The software is available under the MIT licence; the manuscript and figures under the Creative Commons Attribution 4.0 licence. All patients, visits, treatments and outcomes are simulated.</p>
+<h2 id="references">References</h2>
+<p>Bang, H. and Robins, J. M. (2005). Doubly robust estimation in missing data and causal inference models. <em>Biometrics</em> 61(4), 962–973.</p>
+<p>Cain, L. E., Robins, J. M., Lanoy, E., Logan, R., Costagliola, D. and Hernán, M. A. (2010). When to start treatment? A systematic approach to the comparison of dynamic regimes using observational data. <em>The International Journal of Biostatistics</em> 6(2), Article 18.</p>
+<p>Chernozhukov, V., Chetverikov, D., Demirer, M., Duflo, E., Hansen, C., Newey, W. and Robins, J. (2018). Double/debiased machine learning for treatment and structural parameters. <em>The Econometrics Journal</em> 21(1), C1–C68.</p>
+<p>Cole, S. R. and Hernán, M. A. (2008). Constructing inverse probability weights for marginal structural models. <em>American Journal of Epidemiology</em> 168(6), 656–664.</p>
+<p>Hernán, M. A. (2018). How to estimate the effect of treatment duration on survival outcomes using observational data. <em>BMJ</em> 360, k182.</p>
+<p>Hernán, M. A. and Robins, J. M. (2016). Using big data to emulate a target trial when a randomized trial is not available. <em>American Journal of Epidemiology</em> 183(8), 758–764.</p>
+<p>Hernán, M. A. and Robins, J. M. (2020). <em>Causal Inference: What If.</em> Boca Raton: Chapman &amp; Hall/CRC.</p>
+<p>Lipsitch, M., Tchetgen Tchetgen, E. and Cohen, T. (2010). Negative controls: a tool for detecting confounding and bias in observational studies. <em>Epidemiology</em> 21(3), 383–388.</p>
+<p>Morris, T. P., White, I. R. and Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods. <em>Statistics in Medicine</em> 38(11), 2074–2102.</p>
+<p>Petersen, M. L., Porter, K. E., Gruber, S., Wang, Y. and van der Laan, M. J. (2012). Diagnosing and responding to violations in the positivity assumption. <em>Statistical Methods in Medical Research</em> 21(1), 31–54.</p>
+<p>Petersen, M., Schwab, J., Gruber, S., Blaser, N., Schomaker, M. and van der Laan, M. (2014). Targeted maximum likelihood estimation for dynamic and static longitudinal marginal structural working models. <em>Journal of Causal Inference</em> 2(2), 147–185.</p>
+<p>Robins, J. (1986). A new approach to causal inference in mortality studies with a sustained exposure period: application to control of the healthy worker survivor effect. <em>Mathematical Modelling</em> 7(9–12), 1393–1512.</p>
+<p>Robins, J. M., Hernán, M. A. and Brumback, B. (2000). Marginal structural models and causal inference in epidemiology. <em>Epidemiology</em> 11(5), 550–560.</p>
+<p>Schuemie, M. J., Ryan, P. B., DuMouchel, W., Suchard, M. A. and Madigan, D. (2014). Interpreting observational studies: why empirical calibration is needed to correct p-values. <em>Statistics in Medicine</em> 33(2), 209–218.</p>
+<p>Suissa, S. (2008). Immortal time bias in pharmacoepidemiology. <em>American Journal of Epidemiology</em> 167(4), 492–499.</p>
+<p>van der Laan, M. J. and Gruber, S. (2012). Targeted minimum loss based estimation of causal effects of multiple time point interventions. <em>The International Journal of Biostatistics</em> 8(1).</p>
+<p>van der Laan, M. J., Polley, E. C. and Hubbard, A. E. (2007). Super learner. <em>Statistical Applications in Genetics and Molecular Biology</em> 6(1), Article 25.</p>
+<p>VanderWeele, T. J. and Ding, P. (2017). Sensitivity analysis in observational research: introducing the E-value. <em>Annals of Internal Medicine</em> 167(4), 268–274.</p>
+<p>Young, J. G., Stensrud, M. J., Tchetgen Tchetgen, E. J. and Hernán, M. A. (2020). A causal framework for classical statistical estimands in failure-time settings with competing events. <em>Statistics in Medicine</em> 39(8), 1199–1236.</p>
+  </article>
+  <div class="publication-links"><a href="https://github.com/AderoVick/target-trial-emulation">GitHub</a><a href="paper.pdf">PDF</a><a href="citation.bib" download>BibTeX</a></div>
+</main>
+<footer>
+  <div class="wrap">© 2026 <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a>. Text CC BY 4.0, code MIT. · <a href="source.zip" download>Source (ZIP)</a></div>
+</footer>
+</body>
+</html>

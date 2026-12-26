@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brief: can routine records answer a treatment-strategy question? | Victor Odhiambo Adero</title>
+  <meta name="description" content="In 1,000 simulated cohorts, intensifying at a marker of 7.0% rather than 8.0% lowered three-year cardiovascular risk by 1.58 points. Which estimators recovered it, which did not, and how to tell from the data.">
+  <meta name="author" content="Victor Odhiambo Adero">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://aderovick.github.io/target-trial-emulation/brief.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aderovick.github.io/target-trial-emulation/brief.html">
+  <meta property="og:title" content="Emulating the trial that was never run: targeted learning for treatment strategies in routine health records">
+  <meta property="og:image" content="https://aderovick.github.io/target-trial-emulation/figures/fig1_strategies.png">
+  <meta property="og:image:alt" content="Three-year cardiovascular risk under strategies that intensify treatment at different marker thresholds">
+  <meta property="article:published_time" content="2026-12-25">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wide">
+    <a href="https://aderovick.github.io/">AderoVick · Victor Odhiambo Adero</a>
+    <div class="links"><a href="index.html">Overview</a><a href="index.html#demo">Demo</a><a href="paper.html">Paper</a><a href="paper.pdf">PDF</a><a href="source.zip" download>Code (ZIP)</a></div>
+  </div>
+</nav>
+<main>
+  <header class="paper wrap">
+    <div class="kicker">Brief for health systems, payers, regulators and investors</div>
+    <h1>Can routine records answer a treatment-strategy question?</h1>
+    <div class="meta">From the working paper <a href="paper.html"><em>Emulating the trial that was never run</em></a> by <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a></div>
+    <div class="publication-links"><a href="https://github.com/AderoVick/target-trial-emulation">GitHub</a><a href="paper.pdf">PDF</a></div>
+  </header>
+
+  <section class="wrap">
+    <h2>The question</h2>
+<p>Many of the most consequential choices in chronic care are about <em>strategy</em>: when to start, step up or stop a treatment, based on readings that change over time. Randomised trials of strategies are rare. Health systems, payers and drug developers increasingly ask routine records to answer such questions instead. This study measures how well that works, in a simulation where the right answer is known.</p>
+<div class="tiles">
+<div class="tile"><strong>−0.27</strong><span>bias of a naive per-protocol analysis, percentage points, against a true difference of −1.58</span></div>
+<div class="tile"><strong>96%</strong><span>coverage of the proposed estimator’s 95% intervals when every confounder is recorded</span></div>
+<div class="tile"><strong>48%</strong><span>of cohorts with hidden confounding flagged by a negative-control check</span></div>
+</div>
+<p>The setting: 1,000 simulated cohorts of up to 6,000 patients, a strategy of intensifying a second drug when a marker first reaches 7.0% versus 8.0%, and three-year risk of a major cardiovascular event, with other deaths as a competing event.</p>
+<h2>What worked, and what did not</h2>
+<ul>
+<li><strong>Modern doubly robust estimation works when its assumptions hold.</strong> With every confounder recorded, the proposed estimator’s bias was +0.04 points and its intervals covered the truth in 96% of cohorts. A naive analysis, still common in practice, overstated the benefit by 17%.</li>
+<li><strong>Rarely followed strategies give noisier, overconfident answers.</strong> Under a strict guideline a few patients carried capped weights; the estimates stayed nearly unbiased, but their spread rose by about a third and intervals for the later strategy’s risk covered the truth only 91% of the time. The fix is in the question, not the software.</li>
+<li><strong>No estimator rescues a missing confounder.</strong> When clinicians acted on frailty the records did not capture, every adjusted method overstated the benefit by a similar amount, 72% of the true effect. A pre-specified negative-control outcome raised the alarm in 48% of those cohorts and in 7% of cohorts without the problem.</li>
+</ul>
+<h2>What to ask of any real-world evidence on a treatment strategy</h2>
+<ol class="recs">
+<li><strong>Health systems and guideline groups:</strong> a written target-trial protocol; estimates from more than one method; diagnostics showing how many patients actually followed each strategy.</li>
+<li><strong>Payers and regulators:</strong> negative-control results specified before the analysis, and a simulation showing that the pipeline recovers known effects in data shaped like the submission’s.</li>
+<li><strong>Investors and funders of real-world-evidence platforms:</strong> the value lies in the diagnostics and validation as much as in the data. Ask whether a platform reports positivity, runs negative controls and has tested its estimators on known answers; fund the validation studies that show it.</li>
+</ol>
+<p>All patients and outcomes in this study are simulated, and the coefficients are not estimates of any real drug’s effect. The <a href="index.html#demo">interactive analysis</a> lets you re-weight one simulated cohort for any threshold and inspect how individual patients are cloned and censored.</p>
+
+
+    <div class="cta">
+      <p><strong>Planning an emulated trial or a real-world evidence programme?</strong> <a href="index.html#demo">Try the analysis on a simulated cohort</a>, <a href="source.zip" download>download the code and data</a> or <a href="https://aderovick.github.io/#contact">contact Victor</a> to discuss a protocol, a validation study or a review of an existing analysis.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">© 2026 <a href="https://aderovick.github.io/portfolio/">Victor Odhiambo Adero</a>. Text CC BY 4.0, code MIT. · <a href="source.zip" download>Source (ZIP)</a></div>
+</footer>
+</body>
+</html>

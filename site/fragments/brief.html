@@ -1,0 +1,21 @@
+<h2>The question</h2>
+<p>Many of the most consequential choices in chronic care are about <em>strategy</em>: when to start, step up or stop a treatment, based on readings that change over time. Randomised trials of strategies are rare. Health systems, payers and drug developers increasingly ask routine records to answer such questions instead. This study measures how well that works, in a simulation where the right answer is known.</p>
+<div class="tiles">
+<div class="tile"><strong>{{b_unadjusted_rd_base}}</strong><span>bias of a naive per-protocol analysis, percentage points, against a true difference of {{tr_rd_base}}</span></div>
+<div class="tile"><strong>{{cov0_tmle_sl_rd_base}}</strong><span>coverage of the proposed estimator’s 95% intervals when every confounder is recorded</span></div>
+<div class="tile"><strong>{{nco_fire_hidden}}</strong><span>of cohorts with hidden confounding flagged by a negative-control check</span></div>
+</div>
+<p>The setting: {{replicates_total}} simulated cohorts of up to {{n_base}} patients, a strategy of intensifying a second drug when a marker first reaches {{theta_lo}}% versus {{theta_hi}}%, and three-year risk of a major cardiovascular event, with other deaths as a competing event.</p>
+<h2>What worked, and what did not</h2>
+<ul>
+<li><strong>Modern doubly robust estimation works when its assumptions hold.</strong> With every confounder recorded, the proposed estimator’s bias was {{b_tmle_sl_rd_base}} points and its intervals covered the truth in {{cov0_tmle_sl_rd_base}} of cohorts. A naive analysis, still common in practice, overstated the benefit by {{relb_unadjusted_rd_base}}.</li>
+<li><strong>Rarely followed strategies give noisier, overconfident answers.</strong> Under a strict guideline a few patients carried capped weights; the estimates stayed nearly unbiased, but their spread rose by about a third and intervals for the later strategy’s risk covered the truth only {{cov0_tmle_sl_r80_strict}} of the time. The fix is in the question, not the software.</li>
+<li><strong>No estimator rescues a missing confounder.</strong> When clinicians acted on frailty the records did not capture, every adjusted method overstated the benefit by a similar amount, {{relb_tmle_sl_rd_hidden}} of the true effect. A pre-specified negative-control outcome raised the alarm in {{nco_fire_hidden}} of those cohorts and in {{nco_fire_base}} of cohorts without the problem.</li>
+</ul>
+<h2>What to ask of any real-world evidence on a treatment strategy</h2>
+<ol class="recs">
+<li><strong>Health systems and guideline groups:</strong> a written target-trial protocol; estimates from more than one method; diagnostics showing how many patients actually followed each strategy.</li>
+<li><strong>Payers and regulators:</strong> negative-control results specified before the analysis, and a simulation showing that the pipeline recovers known effects in data shaped like the submission’s.</li>
+<li><strong>Investors and funders of real-world-evidence platforms:</strong> the value lies in the diagnostics and validation as much as in the data. Ask whether a platform reports positivity, runs negative controls and has tested its estimators on known answers; fund the validation studies that show it.</li>
+</ol>
+<p>All patients and outcomes in this study are simulated, and the coefficients are not estimates of any real drug’s effect. The <a href="index.html#demo">interactive analysis</a> lets you re-weight one simulated cohort for any threshold and inspect how individual patients are cloned and censored.</p>

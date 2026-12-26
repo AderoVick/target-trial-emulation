@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software or its findings, please cite it as below."
+title: "Emulating the trial that was never run: targeted learning for treatment strategies in routine health records"
+authors:
+  - family-names: Adero
+    given-names: Victor Odhiambo
+    orcid: "https://orcid.org/0009-0004-9707-9954"
+version: 1.0.0
+date-released: 2026-12-25
+repository-code: "https://github.com/AderoVick/target-trial-emulation"
+url: "https://aderovick.github.io/target-trial-emulation/"
+license: MIT
+preferred-citation:
+  type: report
+  license: CC-BY-4.0
+  title: "Emulating the trial that was never run: targeted learning for treatment strategies in routine health records"
+  authors:
+    - family-names: Adero
+      given-names: Victor Odhiambo
+      orcid: "https://orcid.org/0009-0004-9707-9954"
+  year: 2026
+  url: "https://aderovick.github.io/target-trial-emulation/paper.html"
+  institution:
+    name: "AderoVick working papers"
+keywords:
+  - target trial emulation
+  - causal inference
+  - dynamic treatment strategies
+  - clone-censor-weight
+  - targeted maximum likelihood estimation
+  - super learner
+  - competing risks
+  - negative control outcomes
+  - positivity
+  - Monte Carlo
