@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Brief: can routine records answer a treatment-strategy question? | Victor Odhiambo Adero</title>
-  <meta name="description" content="In 1,000 simulated cohorts, intensifying at a marker of 7.0% rather than 8.0% lowered three-year cardiovascular risk by 1.58 points. Which estimators recovered it, which did not, and how to tell from the data.">
+  <meta name="description" content="Five methods compared across 1,000 simulated cohorts. The true risk difference was −1.05 percentage points in the nonlinear scenario and −1.58 in the other four.">
   <meta name="author" content="Victor Odhiambo Adero">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://aderovick.github.io/target-trial-emulation/brief.html">
@@ -35,16 +35,16 @@
     <h2>The question</h2>
 <p>Many of the most consequential choices in chronic care are about <em>strategy</em>: when to start, step up or stop a treatment, based on readings that change over time. Randomised trials of strategies are rare. Health systems, payers and drug developers increasingly ask routine records to answer such questions instead. This study measures how well that works, in a simulation where the right answer is known.</p>
 <div class="tiles">
-<div class="tile"><strong>−0.27</strong><span>bias of a naive per-protocol analysis, percentage points, against a true difference of −1.58</span></div>
-<div class="tile"><strong>96%</strong><span>coverage of the proposed estimator’s 95% intervals when every confounder is recorded</span></div>
-<div class="tile"><strong>48%</strong><span>of cohorts with hidden confounding flagged by a negative-control check</span></div>
+<div class="tile"><strong>−0.27</strong><span>base scenario bias of a naive per-protocol analysis in percentage points, against a true difference of −1.58</span></div>
+<div class="tile"><strong>96.5%</strong><span>coverage of the proposed estimator’s 95% intervals in the base scenario</span></div>
+<div class="tile"><strong>48.5%</strong><span>of cohorts with hidden confounding flagged by a negative-control check</span></div>
 </div>
 <p>The setting: 1,000 simulated cohorts of up to 6,000 patients, a strategy of intensifying a second drug when a marker first reaches 7.0% versus 8.0%, and three-year risk of a major cardiovascular event, with other deaths as a competing event.</p>
 <h2>What worked, and what did not</h2>
 <ul>
-<li><strong>Modern doubly robust estimation works when its assumptions hold.</strong> With every confounder recorded, the proposed estimator’s bias was +0.04 points and its intervals covered the truth in 96% of cohorts. A naive analysis, still common in practice, overstated the benefit by 17%.</li>
+<li><strong>Modern doubly robust estimation works when its assumptions hold.</strong> In the base scenario, the proposed estimator’s bias was +0.04 points and its intervals covered the truth in 96.5% of cohorts. A naive analysis, still common in practice, overstated the benefit by 17%.</li>
 <li><strong>Rarely followed strategies give noisier, overconfident answers.</strong> Under a strict guideline a few patients carried capped weights; the estimates stayed nearly unbiased, but their spread rose by about a third and intervals for the later strategy’s risk covered the truth only 91% of the time. The fix is in the question, not the software.</li>
-<li><strong>No estimator rescues a missing confounder.</strong> When clinicians acted on frailty the records did not capture, every adjusted method overstated the benefit by a similar amount, 72% of the true effect. A pre-specified negative-control outcome raised the alarm in 48% of those cohorts and in 7% of cohorts without the problem.</li>
+<li><strong>No estimator rescues a missing confounder.</strong> When clinicians acted on frailty the records did not capture, every adjusted method overstated the benefit by a similar amount, 72% of the true effect. A pre-specified negative-control outcome raised the alarm in 48.5% of those cohorts and in 7.0% of base cohorts.</li>
 </ul>
 <h2>What to ask of any real-world evidence on a treatment strategy</h2>
 <ol class="recs">

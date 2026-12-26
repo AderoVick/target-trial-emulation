@@ -133,7 +133,7 @@ def render_paper() -> tuple[str, str]:
 def load():
     se = pd.read_csv(RESULTS / "summary_estimators.csv")
     sn = pd.read_csv(RESULTS / "summary_nco.csv")
-    sd = pd.read_csv(RESULTS / "summary_diag.csv")
+    sd = pd.read_csv(RESULTS / "summary_diag.csv", float_precision="round_trip")
     key = json.loads((RESULTS / "key_numbers.json").read_text(encoding="utf-8"))
     truth = json.loads((RESULTS / "truth.json").read_text(encoding="utf-8"))
     demo = json.loads((RESULTS / "demo.json").read_text(encoding="utf-8"))
@@ -155,7 +155,7 @@ def main_table(se: pd.DataFrame) -> str:
         for s in scen:
             r = q.loc[(s, e)]
             low = ' lowcov' if r.coverage < 90 else ""
-            cells.append(f'<td class="num">{pts(r.bias)}</td><td class="num{low}">{num(r.coverage, 0)}%</td>')
+            cells.append(f'<td class="num">{pts(r.bias)}</td><td class="num{low}">{num(r.coverage, 1)}%</td>')
         rows.append(f'<tr{cls}><th scope="row">{html.escape(EST_SHORT[e])}</th>' + "".join(cells) + "</tr>")
     head1 = "".join(f'<th colspan="2" class="num" style="text-align:center">{SCEN_SHORT[s]}<br>'
                     f'<span style="font-weight:400">truth {pts(q.loc[(s, ESTIMATORS[0])].truth)}</span></th>'
@@ -176,7 +176,7 @@ def diag_table(sn: pd.DataFrame, sd: pd.DataFrame) -> str:
     rows = []
     for s in scen:
         rows.append(f'<tr><th scope="row">{SCEN_SHORT[s]}</th>'
-                    f'<td class="num">{num(n.loc[s, "fire"], 0)}%</td>'
+                    f'<td class="num">{num(n.loc[s, "fire"], 1)}%</td>'
                     f'<td class="num">{pts(n.loc[s, "mean_estimate"])}</td>'
                     f'<td class="num">{pct(d.loc[s, "follow_70"], 0)} / {pct(d.loc[s, "follow_80"], 0)}</td>'
                     f'<td class="num">{num(d.loc[s, f"{PROPOSED}_wmax_70"], 0)} / {num(d.loc[s, f"{PROPOSED}_wmax_80"], 0)}</td>'
@@ -231,7 +231,7 @@ def site_values() -> dict:
         v[f"natural_{s}"] = pct(t["natural"], 2)
         v[f"nco_tr_{s}"] = pts(t["nco_rd"])
     for r in sn.itertuples():
-        v[f"nco_fire_{r.scenario}"] = f"{num(r.fire, 0)}%"
+        v[f"nco_fire_{r.scenario}"] = f"{num(r.fire, 1)}%"
         v[f"nco_firese_{r.scenario}"] = num(r.fire_se, 1)
         v[f"nco_m_{r.scenario}"] = pts(r.mean_estimate)
         v[f"nco_esd_{r.scenario}"] = num(100 * r.emp_se, 2)
@@ -257,15 +257,15 @@ def site_values() -> dict:
     v["cap_from"] = f"{min(capped):g}" if capped else "–"
     # headline tiles
     v["tile_1"] = v[f"b_unadjusted_rd_base"]
-    v["tile_1_text"] = ("bias of the unweighted per-protocol estimate, percentage points (true difference "
+    v["tile_1_text"] = ("base scenario bias of the unweighted estimate in percentage points (true difference "
                         f"{v['tr_rd_base']})")
-    v["tile_2"] = v[f"cov0_{PROPOSED}_rd_base"]
-    v["tile_2_text"] = "coverage of the proposed estimator’s 95% intervals when every confounder is recorded"
+    v["tile_2"] = v[f"cov_{PROPOSED}_rd_base"]
+    v["tile_2_text"] = "coverage of the proposed estimator’s 95% intervals in the base scenario"
     v["tile_3"] = v["nco_fire_hidden"]
     v["tile_3_text"] = "of cohorts with hidden confounding flagged by the negative-control check"
-    v["og_description"] = (f"In {v['replicates_total']} simulated cohorts, intensifying at a marker of 7.0% "
-                           f"rather than 8.0% lowered three-year cardiovascular risk by {v['trabs_rd_base']} "
-                           f"points. Which estimators recovered it, which did not, and how to tell from the data.")
+    v["og_description"] = (f"Five methods compared across {v['replicates_total']} simulated cohorts. "
+                           f"The true risk difference was {v['tr_rd_nonlinear']} percentage points in the "
+                           f"nonlinear scenario and {v['tr_rd_base']} in the other four.")
     return v
 
 

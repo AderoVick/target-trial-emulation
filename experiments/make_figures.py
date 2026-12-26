@@ -186,7 +186,7 @@ def fig4_negative_control(est: pd.DataFrame, sn: pd.DataFrame):
         jit = yy + rng.uniform(-0.27, 0.27, v.size)
         a1.scatter(v[~hit], jit[~hit], s=8, color="#0072B2", alpha=0.4, lw=0)
         a1.scatter(v[hit], jit[hit], s=10, color="#D55E00", alpha=0.75, lw=0)
-        a1.text(1.0, yy, f"fires in\n{fire[s]:.0f}%", transform=a1.get_yaxis_transform(), ha="right", va="center",
+        a1.text(1.0, yy, f"fires in\n{fire[s]:.1f}%", transform=a1.get_yaxis_transform(), ha="right", va="center",
                 fontsize=9, color=INK, linespacing=1.1)
     a1.set_yticks(y)
     a1.set_yticklabels([SCEN_SHORT[s] for s in scen])

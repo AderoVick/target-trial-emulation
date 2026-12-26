@@ -333,7 +333,7 @@
     const truth = rows.length ? rows[0].truth : NaN;
     $("st-note").innerHTML = `${esc(study.scenarios[s])}. ${study.reps[s]} simulated cohorts. True value ${rd ? pts(truth) + " percentage points" : pct(truth)}. `
       + `Errors and standard errors in percentage points. The negative-control check fired (95% interval excluding zero) in `
-      + `<b>${fmt(n.fire, 0)}%</b> of cohorts. On average ${pct(d.follow_70, 0)} and ${pct(d.follow_80, 0)} of patients were still following the 7.0 and 8.0 strategies at the last quarter; `
+      + `<b>${fmt(n.fire, 1)}%</b> of cohorts. On average ${pct(d.follow_70, 0)} and ${pct(d.follow_80, 0)} of patients were still following the 7.0 and 8.0 strategies at the last quarter; `
       + `the largest weight averaged ${fmt(d[study.proposed + "_wmax_70"], 0)} and ${fmt(d[study.proposed + "_wmax_80"], 0)}.`;
   }
 

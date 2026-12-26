@@ -19,20 +19,20 @@ Death from other causes is a competing event (total effect). Each analysis also 
 ## Key results
 
 <!-- key-results:start -->
-Three-year risk of a major cardiovascular event, intensify at a marker of 7.0% minus intensify at 8.0%, true difference −1.58 percentage points; 200 simulated cohorts of 6,000 patients per scenario:
+The table compares three-year cardiovascular event risk under two simulated strategies (intensify at 7.0% minus intensify at 8.0%). Each of the three scenarios shown has a true risk difference of −1.58 percentage points and 200 simulated cohorts of 6,000 patients.
 
 | Estimator | Base: bias (coverage) | Strict guideline | Hidden frailty |
 |---|---:|---:|---:|
-| Per-protocol, unweighted | −0.27 (94%) | +0.16 (94%) | −1.52 (28%) |
-| Inverse probability weighting | +0.06 (96%) | −0.11 (94%) | −1.18 (76%) |
-| G-computation (sequential regression) | +0.02 (96%) | −0.15 (94%) | −1.13 (66%) |
-| TMLE, main-term models | +0.05 (96%) | −0.05 (92%) | −1.08 (75%) |
-| **Proposed: cross-fitted TMLE with an ensemble** | **+0.04 (96%)** | **−0.08 (93%)** | **−1.13 (76%)** |
+| Per-protocol, unweighted | −0.27 (94.5%) | +0.16 (94.0%) | −1.52 (28.0%) |
+| Inverse probability weighting | +0.06 (95.5%) | −0.11 (93.5%) | −1.18 (76.0%) |
+| G-computation (sequential regression) | +0.02 (96.5%) | −0.15 (94.5%) | −1.13 (66.0%) |
+| TMLE, main-term models | +0.05 (95.5%) | −0.05 (92.0%) | −1.08 (75.0%) |
+| **Proposed: cross-fitted TMLE with an ensemble** | **+0.04 (96.5%)** | **−0.08 (93.0%)** | **−1.13 (76.5%)** |
 
 Bias in percentage points; coverage of nominal 95% intervals in parentheses.
 
-* **Negative-control check.** Applied to an admission that intensification cannot cause, the proposed estimator's 95% interval excluded zero in 48% of hidden-frailty cohorts and 7% of base cohorts.
-* **Positivity.** Under the strict guideline the largest weight for the 8.0 strategy reached its cap of 100 in 97.5% of cohorts (base: 2.0%). The weighted and targeted estimates stayed nearly unbiased, but their spread rose by about a third and their intervals for the 8.0 strategy's risk covered 90% (weighting) and 91% (proposed).
+* **Negative-control check.** Applied to an admission that intensification cannot cause, the proposed estimator's 95% interval excluded zero in 48.5% of hidden-frailty cohorts and 7.0% of base cohorts.
+* **Positivity.** Under the strict guideline the largest weight for the 8.0 strategy reached its cap of 100 in 97.5% of cohorts (base: 2.0%). The weighted and targeted estimates stayed nearly unbiased, but their spread rose by about a third and their intervals for the 8.0 strategy's risk covered 90.5% (weighting) and 91.0% (proposed).
 * **Misspecified models.** With threshold effects and interactions that main-term models miss, main-term TMLE was biased by +0.27 points against a true −1.05; the proposed estimator's cross-fitted ensembles halved that, to +0.13.
 * **Small cohorts** (1,500 patients) and the risks under each strategy are in the paper (Tables 3 to 5).
 <!-- key-results:end -->

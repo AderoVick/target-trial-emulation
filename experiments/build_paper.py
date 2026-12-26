@@ -82,7 +82,7 @@ def table_diag(sn: pd.DataFrame, sd: pd.DataFrame) -> str:
     for s in [s for s in SCENARIOS if s in set(sn.scenario)]:
         p = PROPOSED
         rows.append([SCEN_SHORT[s], pts(n.loc[s, "truth"]), pts(n.loc[s, "mean_estimate"]),
-                     num(100 * n.loc[s, "emp_se"], 2), f"{num(n.loc[s, 'fire'], 0)}% ({num(n.loc[s, 'fire_se'], 1)})",
+                     num(100 * n.loc[s, "emp_se"], 2), f"{num(n.loc[s, 'fire'], 1)}% ({num(n.loc[s, 'fire_se'], 1)})",
                      f"{num(d.loc[s, f'{p}_wmax_70'], 0)} / {num(d.loc[s, f'{p}_wmax_80'], 0)}",
                      f"{num(d.loc[s, f'{p}_wmax_70_max'], 0)} / {num(d.loc[s, f'{p}_wmax_80_max'], 0)}",
                      f"{num(100 * d.loc[s, f'{p}_trunc_70'], 2)}% / {num(100 * d.loc[s, f'{p}_trunc_80'], 2)}%"])
@@ -112,20 +112,20 @@ def paper_values() -> dict:
     return v
 
 
-README_RESULTS = """Three-year risk of a major cardiovascular event, intensify at a marker of 7.0% minus intensify at 8.0%, true difference {{tr_rd_base}} percentage points; {{reps_base}} simulated cohorts of {{n_base}} patients per scenario:
+README_RESULTS = """The table compares three-year cardiovascular event risk under two simulated strategies (intensify at 7.0% minus intensify at 8.0%). Each of the three scenarios shown has a true risk difference of {{tr_rd_base}} percentage points and {{reps_base}} simulated cohorts of {{n_base}} patients.
 
 | Estimator | Base: bias (coverage) | Strict guideline | Hidden frailty |
 |---|---:|---:|---:|
-| Per-protocol, unweighted | {{b_unadjusted_rd_base}} ({{cov0_unadjusted_rd_base}}) | {{b_unadjusted_rd_strict}} ({{cov0_unadjusted_rd_strict}}) | {{b_unadjusted_rd_hidden}} ({{cov0_unadjusted_rd_hidden}}) |
-| Inverse probability weighting | {{b_ipw_rd_base}} ({{cov0_ipw_rd_base}}) | {{b_ipw_rd_strict}} ({{cov0_ipw_rd_strict}}) | {{b_ipw_rd_hidden}} ({{cov0_ipw_rd_hidden}}) |
-| G-computation (sequential regression) | {{b_ice_rd_base}} ({{cov0_ice_rd_base}}) | {{b_ice_rd_strict}} ({{cov0_ice_rd_strict}}) | {{b_ice_rd_hidden}} ({{cov0_ice_rd_hidden}}) |
-| TMLE, main-term models | {{b_tmle_rd_base}} ({{cov0_tmle_rd_base}}) | {{b_tmle_rd_strict}} ({{cov0_tmle_rd_strict}}) | {{b_tmle_rd_hidden}} ({{cov0_tmle_rd_hidden}}) |
-| **Proposed: cross-fitted TMLE with an ensemble** | **{{b_tmle_sl_rd_base}} ({{cov0_tmle_sl_rd_base}})** | **{{b_tmle_sl_rd_strict}} ({{cov0_tmle_sl_rd_strict}})** | **{{b_tmle_sl_rd_hidden}} ({{cov0_tmle_sl_rd_hidden}})** |
+| Per-protocol, unweighted | {{b_unadjusted_rd_base}} ({{cov_unadjusted_rd_base}}) | {{b_unadjusted_rd_strict}} ({{cov_unadjusted_rd_strict}}) | {{b_unadjusted_rd_hidden}} ({{cov_unadjusted_rd_hidden}}) |
+| Inverse probability weighting | {{b_ipw_rd_base}} ({{cov_ipw_rd_base}}) | {{b_ipw_rd_strict}} ({{cov_ipw_rd_strict}}) | {{b_ipw_rd_hidden}} ({{cov_ipw_rd_hidden}}) |
+| G-computation (sequential regression) | {{b_ice_rd_base}} ({{cov_ice_rd_base}}) | {{b_ice_rd_strict}} ({{cov_ice_rd_strict}}) | {{b_ice_rd_hidden}} ({{cov_ice_rd_hidden}}) |
+| TMLE, main-term models | {{b_tmle_rd_base}} ({{cov_tmle_rd_base}}) | {{b_tmle_rd_strict}} ({{cov_tmle_rd_strict}}) | {{b_tmle_rd_hidden}} ({{cov_tmle_rd_hidden}}) |
+| **Proposed: cross-fitted TMLE with an ensemble** | **{{b_tmle_sl_rd_base}} ({{cov_tmle_sl_rd_base}})** | **{{b_tmle_sl_rd_strict}} ({{cov_tmle_sl_rd_strict}})** | **{{b_tmle_sl_rd_hidden}} ({{cov_tmle_sl_rd_hidden}})** |
 
 Bias in percentage points; coverage of nominal 95% intervals in parentheses.
 
 * **Negative-control check.** Applied to an admission that intensification cannot cause, the proposed estimator's 95% interval excluded zero in {{nco_fire_hidden}} of hidden-frailty cohorts and {{nco_fire_base}} of base cohorts.
-* **Positivity.** Under the strict guideline the largest weight for the 8.0 strategy reached its cap of {{w_max}} in {{atcap80_strict}} of cohorts (base: {{atcap80_base}}). The weighted and targeted estimates stayed nearly unbiased, but their spread rose by about a third and their intervals for the 8.0 strategy's risk covered {{cov0_ipw_r80_strict}} (weighting) and {{cov0_tmle_sl_r80_strict}} (proposed).
+* **Positivity.** Under the strict guideline the largest weight for the 8.0 strategy reached its cap of {{w_max}} in {{atcap80_strict}} of cohorts (base: {{atcap80_base}}). The weighted and targeted estimates stayed nearly unbiased, but their spread rose by about a third and their intervals for the 8.0 strategy's risk covered {{cov_ipw_r80_strict}} (weighting) and {{cov_tmle_sl_r80_strict}} (proposed).
 * **Misspecified models.** With threshold effects and interactions that main-term models miss, main-term TMLE was biased by {{b_tmle_rd_nonlinear}} points against a true {{tr_rd_nonlinear}}; the proposed estimator's cross-fitted ensembles halved that, to {{b_tmle_sl_rd_nonlinear}}.
 * **Small cohorts** ({{n_small}} patients) and the risks under each strategy are in the paper (Tables 3 to 5)."""
 

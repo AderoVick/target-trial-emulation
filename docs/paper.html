@@ -71,7 +71,7 @@
 Working paper · 25 December 2026 · Simulation study<br />
 <a href="https://aderovick.github.io/target-trial-emulation/#demo">Interactive analysis</a> · <a href="https://github.com/AderoVick/target-trial-emulation">Code and data</a></p>
 <h2 id="abstract">Abstract</h2>
-<p>Health systems decide every day when to intensify treatment for chronic disease, yet randomised trials of the decision rule itself are rare. Routine records can stand in for such a trial if the analysis copes with confounding that changes over time, with patients whose care departs from the strategy, with loss to follow-up and with competing deaths, and if the data can say when they cannot answer the question. I specify a target trial that compares two strategies in a simulated primary-care population: intensify treatment at the first visit with a measured marker of at least 7.0%, or of at least 8.0%. The outcome is the three-year risk of a major adverse cardiovascular event (MACE), with other deaths left to occur as they would. I emulate the trial by cloning, censoring and weighting, and compare five estimators: an unweighted per-protocol analysis, inverse probability weighting, sequential-regression g-computation, longitudinal targeted maximum likelihood estimation (TMLE) with main-term models, and the proposed longitudinal TMLE whose nuisance models are cross-fitted ensembles. Across 1,000 simulated cohorts in 5 scenarios, earlier intensification lowered the true risk by 1.58 percentage points. When every confounder was recorded, the proposed estimator's bias was +0.04 points and its 95% intervals covered the truth in 96% of cohorts, while the unweighted analysis overstated the benefit by 17%. When the treatment and outcome mechanisms had thresholds and interactions, main-term targeted estimation was biased by +0.27 points against a true −1.05, and cross-fitted ensembles halved that bias, to +0.13. When clinicians followed a strict guideline, the largest weight for the 8.0 strategy reached its cap in 97.5% of cohorts; the weighted and targeted estimators stayed nearly unbiased, but their standard errors rose by about a third and their intervals for the 8.0 strategy's risk covered 90% (weighting) and 91% (proposed) of the time. When an unrecorded frailty drove both treatment and outcome, every adjusted estimator overstated the benefit by about 1.13 points, 72% of the true effect, and coverage fell to 76%; a negative-control outcome analysed the same way flagged 48% of those cohorts against 7% of the base cohorts. Flexible doubly robust estimation fixes the problems it is designed for and none of the others; protocols, positivity diagnostics and negative controls should travel with every emulated trial.</p>
+<p>Health systems decide every day when to intensify treatment for chronic disease, yet randomised trials of the decision rule itself are rare. Routine records can stand in for such a trial if the analysis copes with confounding that changes over time, with patients whose care departs from the strategy, with loss to follow-up and with competing deaths, and if the data can say when they cannot answer the question. I specify a target trial that compares two strategies in a simulated primary-care population: intensify treatment at the first visit with a measured marker of at least 7.0%, or of at least 8.0%. The outcome is the three-year risk of a major adverse cardiovascular event (MACE), with other deaths left to occur as they would. I emulate the trial by cloning, censoring and weighting, and compare five estimators: an unweighted per-protocol analysis, inverse probability weighting, sequential-regression g-computation, longitudinal targeted maximum likelihood estimation (TMLE) with main-term models, and the proposed longitudinal TMLE whose nuisance models are cross-fitted ensembles. I analysed 1,000 simulated cohorts across 5 scenarios. Earlier intensification lowered the simulated risk by 1.05 percentage points in the nonlinear scenario and 1.58 points in the other four. In the base scenario, the proposed estimator's bias was +0.04 points and its 95% intervals covered the truth in 96.5% of cohorts, while the unweighted analysis overstated the benefit by 17%. When the treatment and outcome mechanisms had thresholds and interactions, main-term targeted estimation was biased by +0.27 points against a true −1.05, and cross-fitted ensembles halved that bias, to +0.13. When clinicians followed a strict guideline, the largest weight for the 8.0 strategy reached its cap in 97.5% of cohorts; the weighted and targeted estimators stayed nearly unbiased, but their standard errors rose by about a third and their intervals for the 8.0 strategy's risk covered 90% (weighting) and 91% (proposed) of the time. When an unrecorded frailty drove both treatment and outcome, every adjusted estimator overstated the benefit by about 1.13 points, 72% of the true effect, and the proposed estimator's coverage fell to 76.5%. A negative-control outcome analysed the same way flagged 48.5% of those cohorts against 7.0% of the base cohorts. Flexible doubly robust estimation fixes the problems it is designed for and none of the others; protocols, positivity diagnostics and negative controls should travel with every emulated trial.</p>
 <p><strong>Keywords</strong> · target trial emulation, causal inference, dynamic treatment strategies, clone-censor-weight, targeted maximum likelihood estimation, super learner, competing risks, negative control outcomes, positivity</p>
 <h2 id="1-introduction">1. Introduction</h2>
 <p>A patient with type 2 diabetes-like disease is on first-line therapy. At each visit the clinician measures a marker and decides whether to add a second drug. Guidelines differ on the threshold, and the choice is a trade: intensify early, at a modest marker level, and many patients take an extra drug for years; intensify late and some patients spend longer at the level that raises their cardiovascular risk. A trial that randomised patients to "intensify at 7.0%" or "intensify at 8.0%" and followed them for three years would settle the question for that population. Such trials of <em>strategies</em>, rather than of drugs, are slow, expensive and seldom run.</p>
@@ -699,7 +699,7 @@ Working paper · 25 December 2026 · Simulation study<br />
 <td style="text-align: right;">+0.10</td>
 <td style="text-align: right;">+0.10</td>
 <td style="text-align: right;">1.07</td>
-<td style="text-align: right;">7% (1.8)</td>
+<td style="text-align: right;">7.0% (1.8)</td>
 <td style="text-align: right;">34 / 36</td>
 <td style="text-align: right;">64 / 100</td>
 <td style="text-align: right;">0.00% / 0.00%</td>
@@ -709,7 +709,7 @@ Working paper · 25 December 2026 · Simulation study<br />
 <td style="text-align: right;">+0.07</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: right;">1.05</td>
-<td style="text-align: right;">8% (1.9)</td>
+<td style="text-align: right;">7.5% (1.9)</td>
 <td style="text-align: right;">37 / 73</td>
 <td style="text-align: right;">91 / 100</td>
 <td style="text-align: right;">0.00% / 0.00%</td>
@@ -719,7 +719,7 @@ Working paper · 25 December 2026 · Simulation study<br />
 <td style="text-align: right;">+0.10</td>
 <td style="text-align: right;">−0.09</td>
 <td style="text-align: right;">1.30</td>
-<td style="text-align: right;">6% (1.7)</td>
+<td style="text-align: right;">6.5% (1.7)</td>
 <td style="text-align: right;">35 / 100</td>
 <td style="text-align: right;">85 / 100</td>
 <td style="text-align: right;">0.00% / 0.04%</td>
@@ -729,7 +729,7 @@ Working paper · 25 December 2026 · Simulation study<br />
 <td style="text-align: right;">+0.10</td>
 <td style="text-align: right;">−1.75</td>
 <td style="text-align: right;">0.95</td>
-<td style="text-align: right;">48% (3.5)</td>
+<td style="text-align: right;">48.5% (3.5)</td>
 <td style="text-align: right;">37 / 48</td>
 <td style="text-align: right;">74 / 100</td>
 <td style="text-align: right;">0.00% / 0.00%</td>
@@ -739,7 +739,7 @@ Working paper · 25 December 2026 · Simulation study<br />
 <td style="text-align: right;">+0.10</td>
 <td style="text-align: right;">+0.03</td>
 <td style="text-align: right;">2.06</td>
-<td style="text-align: right;">5% (1.5)</td>
+<td style="text-align: right;">5.0% (1.5)</td>
 <td style="text-align: right;">28 / 26</td>
 <td style="text-align: right;">52 / 92</td>
 <td style="text-align: right;">0.00% / 0.00%</td>
@@ -748,7 +748,7 @@ Working paper · 25 December 2026 · Simulation study<br />
 </table>
 <figure class="paper-figure"><img alt="Negative-control estimates by scenario, and their relation to the error of the main estimate." src="figures/fig4_negative_control.png" /><figcaption>Figure 4. Left: the negative-control contrast in every cohort; orange points are cohorts whose 95% interval excludes zero, with the share at right. Right: the negative-control contrast against the error of the main estimate, base and hidden-frailty scenarios.</figcaption></figure>
 <p>When clinicians held back intensification in frail patients for reasons the record does not show, every adjusted estimator overstated the benefit of early intensification by a similar amount: the proposed estimator's bias was −1.13 points against a true difference of −1.58, 72% of the effect, and its intervals covered the truth in 76.5% of cohorts. Weighting, sequential regression and main-term TMLE were biased by −1.18, −1.13 and −1.08 points, and the unweighted analysis by −1.52. Flexible models, double robustness and cross-fitting change nothing here, because the missing variable is not in any model's reach.</p>
-<p>The negative-control admission noticed. Its contrast averaged −1.75 points under hidden frailty, against +0.10 in the base scenario, and its 95% interval excluded zero in 48% of hidden-frailty cohorts (Monte Carlo SE 3.5) against 7% of base cohorts. In the strict-guideline scenario, where nothing is hidden but the weights are extreme, it fired in 6%; in the nonlinear scenario in 8%; in the small cohort in 5%. The check therefore caught about half of the confounded cohorts, and its false-alarm rate stayed near the nominal 5% in every scenario without hidden confounding, including the one with extreme weights (its true contrast of +0.10 points is not quite zero, which accounts for a little of the excess). It is a warning light, not a correction. Within a scenario, a cohort's negative-control estimate said nothing about the error of its own main estimate (correlation 0.03 under hidden frailty, −0.12 in the base scenario): the two clouds in the right panel of Figure 4 differ in location, not along a line. The check detects that a bias is present, not how large it is; its size depends on how strongly the hidden factor drives the control outcome, which an analyst must argue from subject matter.</p>
+<p>The estimated negative-control contrast averaged −1.75 points under hidden frailty, against +0.10 in the base scenario, and its 95% interval excluded zero in 48.5% of hidden-frailty cohorts (Monte Carlo SE 3.5) against 7.0% of base cohorts. In the strict-guideline scenario, where nothing is hidden but the weights are extreme, it fired in 6.5%; in the nonlinear scenario in 7.5%; in the small cohort in 5.0%. The check therefore caught about half of the confounded cohorts, and its false-alarm rate stayed near the nominal 5% in every scenario without hidden confounding, including the one with extreme weights (its true contrast of +0.10 points is not quite zero, which accounts for a little of the excess). It is a warning light, not a correction. Within a scenario, a cohort's negative-control estimate said nothing about the error of its own main estimate (correlation 0.03 under hidden frailty, −0.12 in the base scenario): the two clouds in the right panel of Figure 4 differ in location, not along a line. The check detects that a bias is present, not how large it is; its size depends on how strongly the hidden factor drives the control outcome, which an analyst must argue from subject matter.</p>
 <h3 id="78-computing-time">7.8 Computing time</h3>
 <p><strong>Table 6.</strong> Median seconds per cohort, both strategies, in one of 11 worker processes. The first row splits the 50-resample bootstrap equally among the three simpler estimators.</p>
 <table>
