@@ -30,6 +30,10 @@ SITE = ROOT / "site"
 NAME = "target-trial-emulation"
 BASE_URL = f"https://aderovick.github.io/{NAME}/"
 REPO_URL = f"https://github.com/AderoVick/{NAME}"
+PAPER_DESCRIPTION = (
+    "A target trial simulation tests five ways to estimate treatment effects from routine health "
+    "records when risk factors and treatment decisions change over time."
+)
 PAPER_TITLE = ("Emulating the trial that was never run: targeted learning for treatment strategies in "
                "routine health records")
 PAPER_DOI = "10.5281/zenodo.25655797"
@@ -113,7 +117,7 @@ def restore_math(text: str, store) -> str:
     return re.sub(r"@@MATH(\d+)@@", put, text)
 
 
-def render_paper() -> tuple[str, str]:
+def render_paper() -> str:
     import markdown
 
     src = (ROOT / "paper" / "paper.md").read_text(encoding="utf-8")
@@ -123,12 +127,10 @@ def render_paper() -> tuple[str, str]:
     body, store = protect_math(src)
     out = markdown.markdown(body, extensions=["tables", "fenced_code", "toc", "sane_lists"])
     out = restore_math(out, store)
-    abstract = re.search(r"<h2[^>]*>Abstract</h2>\s*<p>(.*?)</p>", out, flags=re.S)
-    desc = re.sub(r"<[^>]+>|\\\(|\\\)", "", abstract.group(1)) if abstract else ""
     # keep each figure and its caption together
     out = re.sub(r'<p>(<img [^>]*>)</p>\s*<p><em>(Figure [^<]*)</em></p>',
                  r'<figure class="paper-figure">\1<figcaption>\2</figcaption></figure>', out)
-    return out, desc
+    return out
 
 
 def load():
@@ -334,12 +336,12 @@ def main() -> None:
             page = page.replace('<script src="assets/demo.js">', "\n".join(tags) + '\n<script src="assets/demo.js">')
         (DOCS / f"{name}.html").write_text(page, encoding="utf-8", newline="\n")
 
-    paper_html, desc = render_paper()
+    paper_html = render_paper()
     left = re.findall(r"\{\{\w+\}\}", paper_html)
     if left:
         raise SystemExit(f"paper/paper.md still has unfilled placeholders: {sorted(set(left))}")
     checked(paper_html, "paper/paper.md")
-    values_paper = dict(values, paper_body=paper_html, paper_description=html.escape(desc[:300], quote=True))
+    values_paper = dict(values, paper_body=paper_html, paper_description=html.escape(PAPER_DESCRIPTION, quote=True))
     paper = fill((SITE / "paper.template.html").read_text(encoding="utf-8"), values_paper)
     (DOCS / "paper.html").write_text(paper, encoding="utf-8", newline="\n")
     write_zip()
