@@ -4,6 +4,8 @@
   "category": "Research",
   "websiteUrl": "https://aderovick.github.io/target-trial-emulation/",
   "appUrl": "https://aderovick.github.io/target-trial-emulation/#demo",
+  "paperUrl": "https://aderovick.github.io/target-trial-emulation/paper.html",
+  "paperDoi": "10.5281/zenodo.25655797",
   "status": "Working paper",
   "featured": true,
   "topics": [
